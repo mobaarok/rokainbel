@@ -1,12 +1,14 @@
-# Rokainbel Agency
+# Rokainbel
 
-Demo websites for local businesses in Riyadh.
+Website and portfolio of Rokainbel, a web studio in Riyadh: **https://rokainbel.tech**
+
+- `index.html`: the Rokainbel homepage (English and Arabic).
+- `demos/`: demo websites built for local businesses.
 
 | Demo | Live site | Business type | Languages |
 |---|---|---|---|
-| [Muskan Beauty Salon](demos/muskan-beauty-salon/) | [Open live demo](https://mobaarok.github.io/rokainbel/demos/muskan-beauty-salon/) | Ladies' beauty salon, Al Wizarat | English, Arabic |
+| [Muskan Beauty Salon](demos/muskan-beauty-salon/) | [Open live demo](https://rokainbel.tech/demos/muskan-beauty-salon/) | Ladies' beauty salon, Al Wizarat | English, Arabic |
 
-Each demo is a single `index.html` with no build step. Everything on `main` is published by GitHub Pages at
-`https://mobaarok.github.io/rokainbel/demos/<business-slug>/`.
+Everything on `main` is published by GitHub Pages at `https://rokainbel.tech/`. Each page is a single `index.html` with no build step.
 
 Prices shown in the demos are samples until the business confirms them.

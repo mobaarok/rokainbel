@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rokainbel</title>
+<meta name="claude:search" content="Website for Rokainbel, a small web studio in Riyadh that builds bilingual Arabic and English websites for local businesses, with WhatsApp booking. Shows its work, including the Lahjio language-learning startup and a beauty salon demo site, its services, a four-step process and WhatsApp and email contact. Clean white and cobalt design with drawn browser and phone mock-ups, like a modern agency portfolio.">
+<meta name="description" content="Rokainbel builds fast, bilingual Arabic and English websites for local businesses in Riyadh, with WhatsApp booking. Free demo first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3dff'/%3E%3Cpath d='M10 24V8h7a5 5 0 0 1 0 10h-7m7 0 5 6' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident small studio: modern, clean, direct
+   IDEA a studio's desk of live work: real sites open in a browser and on a phone
+   PICTURE the Muskan salon site in a browser window overlapped by Lahjio on a phone, on a cobalt panel
+   COLOUR white ground, cobalt #1f3dff leads, pale cobalt support, coral #ff5a36 accent
+   TYPE Space Grotesk + Inter; IBM Plex Sans Arabic for Arabic
+   LAYOUT laptop: headline left, mock-ups right; phone: headline, mock-ups, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d14);--ink:light-dark(#0d0f14,#eef0f7);--soft:light-dark(#5a6072,#a3a9bb);--line:light-dark(#e4e7f0,#232838);--tint:light-dark(#eef1ff,#141a33);--card:light-dark(#ffffff,#121624);--cob:#1f3dff;--cobink:light-dark(#1f3dff,#8a9bff);--coral:#ff5a36;--wa:#1aa75a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.3}
+a{color:inherit}
+p{margin:0}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-inline-end:auto}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--cob);display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.links a{text-decoration:none;font-weight:500;color:var(--soft);margin-inline-start:22px}
+.links a:hover{color:var(--ink)}
+.lang{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14px "IBM Plex Sans Arabic",Inter,sans-serif;cursor:pointer;min-height:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;min-height:50px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:var(--cob);color:#fff}
+.btn.pri:hover{background:#1530d6}
+.btn.sec{background:var(--tint);color:var(--cobink)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.sm{padding:9px 16px;min-height:40px;font-size:15px;border-radius:10px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--cobink);font-weight:600;font-size:14.5px;border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px}
+.pill b{width:9px;height:9px;border-radius:50%;background:var(--coral);margin-inline-start:4px}
+.hero h1{font-size:clamp(42px,5.6vw,76px)}
+.hero .lead{font-size:19px;color:var(--soft);margin-top:22px;max-width:33em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.facts span{display:flex;align-items:center;gap:8px;font-weight:500}
+.facts svg{width:18px;height:18px;color:var(--cobink);flex:none}
+.stage{position:relative;background:var(--cob);border-radius:28px;height:clamp(400px,42vw,540px);overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.22),transparent 45%),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 48px)}
+.browser{position:absolute;left:7%;top:12%;width:72%;background:#fff;border-radius:14px;box-shadow:0 24px 50px -18px rgba(5,10,60,.55);overflow:hidden;color:#23101a}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#f1f2f6}
+.bar i{width:9px;height:9px;border-radius:50%;background:#d3d6df}
+.bar span{margin-inline-start:10px;flex:1;background:#fff;border-radius:6px;font:12px Inter,sans-serif;color:#6b7080;padding:3px 10px;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden}
+.mk{background:#a3124f;color:#fff;padding:18px 18px 20px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.mk small{color:#ffd88f;font:600 10.5px Inter,sans-serif;display:block}
+.mk strong{font:400 clamp(19px,2vw,26px)/1.05 Georgia,serif;display:block;margin:4px 0 10px}
+.mk em{display:inline-block;background:#f5a623;color:#2b0a17;font:600 11px Inter,sans-serif;font-style:normal;border-radius:99px;padding:5px 10px}
+.mk svg{width:clamp(70px,8vw,104px);height:auto}
+.rows{padding:12px 16px 16px;display:grid;gap:7px}
+.rows div{display:flex;justify-content:space-between;font:12px Inter,sans-serif;border-bottom:1px dotted #eccfdb;padding-bottom:5px}
+.rows b{font-weight:600}
+.phone{position:absolute;right:6%;bottom:-6%;width:clamp(150px,30%,200px);aspect-ratio:9/18.5;background:#0e1222;border-radius:28px;padding:9px;box-shadow:0 26px 50px -16px rgba(5,10,60,.7)}
+.screen{background:#fff;border-radius:21px;height:100%;padding:16px 12px;color:#0f1b2d;display:flex;flex-direction:column;gap:8px;font-family:Inter,sans-serif;direction:ltr;text-align:left}
+.screen .top{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#5a6072}
+.screen .q{font-size:10.5px;color:#5a6072;margin-top:4px}
+.screen .w{font:700 15px "Space Grotesk",sans-serif}
+.screen .ar{font:600 18px "IBM Plex Sans Arabic",sans-serif;color:#0f9d76;direction:rtl;text-align:left}
+.screen .o{border:1.5px solid #e4e7f0;border-radius:9px;padding:6px 9px;font-size:10.5px}
+.screen .o.ok{border-color:#0f9d76;background:#e7f7f1;color:#0b6e53;font-weight:600}
+.toast{position:absolute;left:5%;bottom:9%;background:#fff;color:#0d0f14;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px -14px rgba(5,10,60,.6);font:13px/1.3 Inter,sans-serif;max-width:62%}
+.toast i{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.toast svg{width:18px;height:18px}
+.toast b{display:block;font-weight:600}
+.float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.btn{transition:none}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:40px}
+.head h2{font-size:clamp(34px,4vw,54px);max-width:14em}
+.head p{color:var(--soft);max-width:30em;font-size:17px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.shot{height:250px;position:relative;overflow:hidden}
+.shot.l{background:#0f9d76}
+.shot.m{background:#a3124f}
+.case .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.tag{align-self:flex-start;font-size:13.5px;font-weight:600;border-radius:999px;padding:4px 12px;background:var(--tint);color:var(--cobink)}
+.case h3{font-size:clamp(24px,2.4vw,30px)}
+.case p{color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 0;border-block:1px solid var(--line)}
+.nums b{display:block;font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.nums span{font-size:13px;color:var(--soft);line-height:1.3;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.case .go{margin-top:auto;align-self:flex-start}
+.mini{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:min(82%,420px);background:#fff;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -16px rgba(0,0,0,.45);overflow:hidden;color:#0f1b2d;direction:ltr;text-align:left}
+.mini .hd{padding:16px 18px;font-family:Inter,sans-serif}
+.mini .hd small{font-size:11px;color:#0f9d76;font-weight:600}
+.mini .hd strong{display:block;font:700 20px/1.15 "Space Grotesk",sans-serif;margin:4px 0 10px}
+.mini .hd em{font-style:normal;background:#0f9d76;color:#fff;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:600}
+.mini .sc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 18px}
+.mini .sc span{background:#eef7f3;border-radius:8px;padding:9px 8px;font-size:11px;font-weight:600;color:#0b6e53}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.svc div{padding-top:22px;border-top:2px solid var(--ink)}
+.svc svg{width:30px;height:30px;color:var(--cobink);margin-bottom:16px}
+.svc h3{font-size:22px;margin-bottom:10px}
+.svc p{color:var(--soft)}
+.steps{background:var(--tint)}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.route::before{content:"";position:absolute;top:27px;inset-inline:28px;height:2px;background:repeating-linear-gradient(90deg,var(--cob) 0 8px,transparent 8px 14px);opacity:.5}
+.route div{position:relative}
+.dot{width:56px;height:56px;border-radius:16px;background:var(--cob);color:#fff;display:grid;place-items:center;margin-bottom:20px}
+.route div:first-child .dot{background:var(--coral)}
+.dot svg{width:26px;height:26px}
+.route h3{font-size:21px;margin-bottom:8px}
+.route p{color:var(--soft)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mono{aspect-ratio:1;max-height:400px;border-radius:28px;background:var(--cob);display:grid;place-items:center;position:relative;overflow:hidden}
+.mono span{font:700 clamp(110px,15vw,190px)/1 "Space Grotesk",sans-serif;color:#fff;letter-spacing:-.06em}
+.mono::after{content:"";position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:var(--coral);right:-12%;bottom:-12%}
+.about h2{font-size:clamp(32px,3.8vw,50px);margin-bottom:20px}
+.about p{font-size:18px;color:var(--soft);margin-bottom:14px;max-width:34em}
+.about p b{color:var(--ink);font-weight:600}
+.cta{background:var(--cob);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta h2{font-size:clamp(36px,4.6vw,62px)}
+.cta p{font-size:18px;color:#dfe5ff;margin-top:16px;max-width:30em}
+.contact{display:grid;gap:12px}
+.contact a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 18px;text-decoration:none}
+.contact a:hover{background:rgba(255,255,255,.16)}
+.contact i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--cob);flex:none}
+.contact i.w{background:var(--wa);color:#fff}
+.contact svg{width:22px;height:22px}
+.contact small{display:block;color:#c9d2ff;font-size:13.5px}
+.contact b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media(max-width:1060px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}}
+@media(max-width:900px){.hero .wrap,.about .wrap,.cta .wrap,.work{grid-template-columns:minmax(0,1fr)}.links{display:none}.mono{max-height:300px;aspect-ratio:auto;height:260px}}
+@media(max-width:600px){.svc,.route{grid-template-columns:minmax(0,1fr)}.nav-cta{display:none}.stage{height:400px}.browser{width:84%;left:5%}.phone{width:140px}.toast{max-width:72%}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V3h5.5a4 4 0 0 1 0 8H5m5.5 0 4.5 6"/></svg></i>Rokainbel</a>
+  <div class="links"><a href="#work" data-t="nWork">Work</a><a href="#services" data-t="nSvc">Services</a><a href="#process" data-t="nProc">How it works</a><a href="#about" data-t="nAbout">About</a></div>
+  <a class="btn pri sm nav-cta" href="#contact" data-t="nCta">Get a free demo</a>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <span class="pill"><b></b><span data-t="pill">Web studio in Riyadh</span></span>
+    <h1 data-t="h1">Websites that bring Riyadh customers to your door.</h1>
+    <p class="lead" data-t="lead">Rokainbel builds fast websites for local businesses, in Arabic and English, with WhatsApp booking and your Google Maps listing connected. We build your demo first, free, so you see it before you pay.</p>
+    <div class="ctas">
+      <a class="btn pri wa-link" href="https://wa.me/966567506579" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="cta1">Get your free demo</span></a>
+      <a class="btn sec" href="#work" data-t="cta2">See our work</a>
+    </div>
+    <div class="facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg><span data-t="f1">Arabic and English</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg><span data-t="f2">Free demo first</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg><span data-t="f3">Live in days</span></span>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>rokainbel.tech/demos/muskan-beauty-salon</span></div>
+      <div class="mk"><div><small>Ladies' salon · Al Wizarat</small><strong>Muskan Beauty Salon</strong><em>Book on WhatsApp</em></div><svg id="mand" viewBox="-60 -60 120 120"></svg></div>
+      <div class="rows"><div><span>Eyebrow threading</span><b>25 SAR</b></div><div><span>Hydrafacial</span><b>250 SAR</b></div><div><span>Haircut &amp; style</span><b>80 SAR</b></div></div>
+    </div>
+    <div class="phone float"><div class="screen">
+      <div class="top"><span>lahjio.</span><span>+10 XP</span></div>
+      <div class="q">What does this mean?</div>
+      <div class="w">kam as-si'r</div><div class="ar">كم السعر</div>
+      <div class="o ok">✓ How much is it?</div><div class="o">Where is it?</div><div class="o">Thank you</div>
+    </div></div>
+    <div class="toast"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></i><div><b>New booking request</b>Hydrafacial, today 5:30 PM</div></div>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2 data-t="wTitle">Work we've built</h2><p data-t="wSub">A startup we run ourselves, and the kind of site we build for local businesses.</p></div>
+  <div class="work">
+    <article class="case">
+      <div class="shot l" aria-hidden="true"><div class="mini"><div class="hd"><small>Real Saudi Arabic, in your language</small><strong>Talk like you've lived here for years.</strong><em>Start speaking. It's free</em></div><div class="sc"><span>At the shop</span><span>Taxi &amp; delivery</span><span>Your boss</span></div></div></div>
+      <div class="body">
+        <span class="tag" data-t="lTag">Our startup</span>
+        <h3 data-t="lTitle">Lahjio: learn Saudi Arabic in your own language</h3>
+        <p data-t="lDesc">A web app that teaches everyday Saudi Arabic to expats, explained in Bengali and English, with Hindi and Urdu coming soon. Every lesson is a real scene: the shop, the taxi, the job site.</p>
+        <div class="nums"><div><b>13</b><span data-t="n1">courses</span></div><div><b>72</b><span data-t="n2">lessons</span></div><div><b>773</b><span data-t="n3">words and phrases</span></div><div><b>8</b><span data-t="n4">job packs</span></div></div>
+        <div class="chips"><span data-t="c1">Web app</span><span data-t="c2">Quizzes and flashcards</span><span data-t="c3">Streaks and XP</span><span data-t="c4">Works like a phone app</span></div>
+        <a class="btn sec go" href="https://lahjio.com" target="_blank" rel="noopener"><span data-t="lGo">Visit lahjio.com</span></a>
+      </div>
+    </article>
+    <article class="case">
+      <div class="shot m" aria-hidden="true"><div class="mini"><div class="hd" style="background:#a3124f;color:#fff"><small style="color:#ffd88f">Indian beauty salon for ladies</small><strong style="font:400 22px/1.1 Georgia,serif">Muskan Beauty Salon</strong><em style="background:#f5a623;color:#2b0a17">Book on WhatsApp</em></div><div class="sc"><span style="background:#fde8ef;color:#a3124f">Threading</span><span style="background:#fde8ef;color:#a3124f">Facials</span><span style="background:#fde8ef;color:#a3124f">Hair colour</span></div></div></div>
+      <div class="body">
+        <span class="tag" data-t="mTag">Demo website</span>
+        <h3 data-t="mTitle">Muskan Beauty Salon, Al Wizarat</h3>
+        <p data-t="mDesc">A bilingual site for a ladies' salon with 454 Google reviews: the full service menu, what clients mention most, and booking that goes straight to the salon's WhatsApp.</p>
+        <div class="nums"><div><b>2</b><span data-t="m1">languages</span></div><div><b>4.6★</b><span data-t="m2">Google rating shown</span></div><div><b>16</b><span data-t="m3">services listed</span></div><div><b>1</b><span data-t="m4">tap to book</span></div></div>
+        <div class="chips"><span data-t="c5">Arabic and English</span><span data-t="c6">WhatsApp booking</span><span data-t="c7">Google Maps</span><span data-t="c8">Mobile first</span></div>
+        <a class="btn sec go" href="demos/muskan-beauty-salon/"><span data-t="mGo">Open the demo</span></a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="services" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 data-t="sTitle">What we build</h2><p data-t="sSub">Everything a local business needs to be found, trusted and booked online.</p></div>
+  <div class="svc">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><h3 data-t="s1">Business websites</h3><p data-t="s1d">One clear site with your services, prices, hours, location and photos, in Arabic and English.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12Z"/></svg><h3 data-t="s2">WhatsApp booking</h3><p data-t="s2d">Customers pick a service and a time, and the request lands in your WhatsApp ready to answer.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><h3 data-t="s3">Domain and Google Maps</h3><p data-t="s3d">Your own .com or .sa address, linked from your Google Maps listing so people searching nearby find you.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg><h3 data-t="s4">Web apps</h3><p data-t="s4d">Bigger ideas too: learning platforms, booking systems and dashboards, like our own Lahjio.</p></div>
+  </div>
+</div></section>
+
+<section class="band steps" id="process"><div class="wrap">
+  <div class="head"><h2 data-t="pTitle">From demo to live site</h2><p data-t="pSub">You see the finished site before you decide anything.</p></div>
+  <div class="route">
+    <div><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3"/></svg></span><h3 data-t="p1">We build your demo</h3><p data-t="p1d">From your Google Maps listing we build a real demo of your site. It's free.</p></div>
+    <div><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3 data-t="p2">You review it</h3><p data-t="p2d">Open it on your phone, tell us what to change, and send your photos and prices.</p></div>
+    <div><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-t="p3">It goes live</h3><p data-t="p3d">We connect your own domain and put the site online, usually within a few days.</p></div>
+    <div><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></span><h3 data-t="p4">We look after it</h3><p data-t="p4d">New prices, Eid offers, new hours: send us a WhatsApp and we update it.</p></div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <div class="mono" aria-hidden="true"><span>MH</span></div>
+  <div>
+    <h2 data-t="aTitle">Hi, I'm Mobarok Hossain.</h2>
+    <p data-t="a1">I build websites and web apps in Riyadh. I started <b>Rokainbel</b> to help the shops, salons and workshops around us get found online, with sites that work in Arabic and English and on every phone.</p>
+    <p data-t="a2">I also built <b>Lahjio</b>, a web app that helps expats speak everyday Saudi Arabic. The same care goes into every small-business site we make.</p>
+  </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+  <div>
+    <h2 data-t="cTitle">Want to see your business online?</h2>
+    <p data-t="cSub">Send us your business name on WhatsApp. We'll build your demo and send you the link.</p>
+  </div>
+  <div class="contact">
+    <a class="wa-link" href="https://wa.me/966567506579" target="_blank" rel="noopener"><i class="w"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></i><span><small>WhatsApp</small><b class="ltr">+966 56 750 6579</b></span></a>
+    <a href="mailto:mobarok.rubel.h@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small data-t="email">Email</small><b class="ltr">mobarok.rubel.h@gmail.com</b></span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Rokainbel</span><span data-t="foot">Websites for local businesses in Riyadh</span><span class="ltr">rokainbel.tech</span></div></footer>
+
+<script>
+{
+const T={
+en:{nWork:"Work",nSvc:"Services",nProc:"How it works",nAbout:"About",nCta:"Get a free demo",pill:"Web studio in Riyadh",h1:"Websites that bring Riyadh customers to your door.",lead:"Rokainbel builds fast websites for local businesses, in Arabic and English, with WhatsApp booking and your Google Maps listing connected. We build your demo first, free, so you see it before you pay.",cta1:"Get your free demo",cta2:"See our work",f1:"Arabic and English",f2:"Free demo first",f3:"Live in days",wTitle:"Work we've built",wSub:"A startup we run ourselves, and the kind of site we build for local businesses.",lTag:"Our startup",lTitle:"Lahjio: learn Saudi Arabic in your own language",lDesc:"A web app that teaches everyday Saudi Arabic to expats, explained in Bengali and English, with Hindi and Urdu coming soon. Every lesson is a real scene: the shop, the taxi, the job site.",n1:"courses",n2:"lessons",n3:"words and phrases",n4:"job packs",c1:"Web app",c2:"Quizzes and flashcards",c3:"Streaks and XP",c4:"Works like a phone app",lGo:"Visit lahjio.com",mTag:"Demo website",mTitle:"Muskan Beauty Salon, Al Wizarat",mDesc:"A bilingual site for a ladies' salon with 454 Google reviews: the full service menu, what clients mention most, and booking that goes straight to the salon's WhatsApp.",m1:"languages",m2:"Google rating shown",m3:"services listed",m4:"tap to book",c5:"Arabic and English",c6:"WhatsApp booking",c7:"Google Maps",c8:"Mobile first",mGo:"Open the demo",sTitle:"What we build",sSub:"Everything a local business needs to be found, trusted and booked online.",s1:"Business websites",s1d:"One clear site with your services, prices, hours, location and photos, in Arabic and English.",s2:"WhatsApp booking",s2d:"Customers pick a service and a time, and the request lands in your WhatsApp ready to answer.",s3:"Domain and Google Maps",s3d:"Your own .com or .sa address, linked from your Google Maps listing so people searching nearby find you.",s4:"Web apps",s4d:"Bigger ideas too: learning platforms, booking systems and dashboards, like our own Lahjio.",pTitle:"From demo to live site",pSub:"You see the finished site before you decide anything.",p1:"We build your demo",p1d:"From your Google Maps listing we build a real demo of your site. It's free.",p2:"You review it",p2d:"Open it on your phone, tell us what to change, and send your photos and prices.",p3:"It goes live",p3d:"We connect your own domain and put the site online, usually within a few days.",p4:"We look after it",p4d:"New prices, Eid offers, new hours: send us a WhatsApp and we update it.",aTitle:"Hi, I'm Mobarok Hossain.",a1:"I build websites and web apps in Riyadh. I started <b>Rokainbel</b> to help the shops, salons and workshops around us get found online, with sites that work in Arabic and English and on every phone.",a2:"I also built <b>Lahjio</b>, a web app that helps expats speak everyday Saudi Arabic. The same care goes into every small-business site we make.",cTitle:"Want to see your business online?",cSub:"Send us your business name on WhatsApp. We'll build your demo and send you the link.",email:"Email",foot:"Websites for local businesses in Riyadh",wa:"Hello Rokainbel, I'd like a free demo website for my business: "},
+ar:{nWork:"أعمالنا",nSvc:"الخدمات",nProc:"طريقة العمل",nAbout:"من نحن",nCta:"اطلب نسخة تجريبية مجانية",pill:"استوديو ويب في الرياض",h1:"مواقع إلكترونية تجلب عملاء الرياض إلى بابك.",lead:"نصمم في Rokainbel مواقع سريعة للمحلات والأعمال المحلية، بالعربية والإنجليزية، مع الحجز عبر واتساب وربط صفحتكم على خرائط جوجل. نجهّز لكم نسخة تجريبية أولاً ومجاناً، لتشاهدوها قبل أن تدفعوا.",cta1:"اطلب نسختك التجريبية المجانية",cta2:"شاهد أعمالنا",f1:"عربي وإنجليزي",f2:"نسخة تجريبية مجانية أولاً",f3:"جاهز خلال أيام",wTitle:"أعمال قمنا بها",wSub:"مشروع ناشئ ندير بأنفسنا، ونموذج من المواقع التي نبنيها للأعمال المحلية.",lTag:"مشروعنا الناشئ",lTitle:"لهجيو: تعلّم اللهجة السعودية بلغتك",lDesc:"تطبيق ويب يعلّم المقيمين اللهجة السعودية اليومية، مشروحة بالبنغالية والإنجليزية، والهندية والأردية قريباً. كل درس موقف حقيقي: المحل، التاكسي، موقع العمل.",n1:"دورة",n2:"درساً",n3:"كلمة وعبارة",n4:"حزم للمهن",c1:"تطبيق ويب",c2:"اختبارات وبطاقات",c3:"نقاط وسلاسل يومية",c4:"يعمل كتطبيق جوال",lGo:"زُر lahjio.com",mTag:"موقع تجريبي",mTitle:"صالون مسكان للتجميل، حي الوزارات",mDesc:"موقع بلغتين لصالون نسائي لديه 454 مراجعة على جوجل: قائمة الخدمات كاملة، وأكثر ما تذكره العميلات، وحجز يصل مباشرة إلى واتساب الصالون.",m1:"لغتان",m2:"تقييم جوجل معروض",m3:"خدمة معروضة",m4:"ضغطة للحجز",c5:"عربي وإنجليزي",c6:"حجز عبر واتساب",c7:"خرائط جوجل",c8:"مصمم للجوال أولاً",mGo:"افتح الموقع التجريبي",sTitle:"ماذا نبني",sSub:"كل ما يحتاجه النشاط المحلي ليُعثر عليه ويُوثق به ويُحجز عبر الإنترنت.",s1:"مواقع للأعمال",s1d:"موقع واضح يعرض خدماتكم وأسعاركم وأوقات العمل والموقع والصور، بالعربية والإنجليزية.",s2:"الحجز عبر واتساب",s2d:"يختار العميل الخدمة والوقت، ويصلكم الطلب على واتساب جاهزاً للرد.",s3:"الدومين وخرائط جوجل",s3d:"عنوان خاص بكم ‎.com أو ‎.sa، مربوط بصفحتكم على خرائط جوجل ليصل إليكم من يبحث بالقرب منكم.",s4:"تطبيقات الويب",s4d:"ومشاريع أكبر أيضاً: منصات تعليمية وأنظمة حجز ولوحات تحكم، مثل منصتنا لهجيو.",pTitle:"من النسخة التجريبية إلى الموقع الحقيقي",pSub:"تشاهدون الموقع جاهزاً قبل أن تقرروا أي شيء.",p1:"نبني نسختكم التجريبية",p1d:"من صفحتكم على خرائط جوجل نبني نسخة تجريبية حقيقية لموقعكم، مجاناً.",p2:"تراجعونها",p2d:"افتحوها على الجوال، وأخبرونا بالتعديلات، وأرسلوا الصور والأسعار.",p3:"الإطلاق",p3d:"نربط الدومين الخاص بكم ونطلق الموقع، عادة خلال أيام قليلة.",p4:"نعتني بالموقع",p4d:"أسعار جديدة، عروض العيد، أوقات عمل جديدة: أرسلوا رسالة واتساب ونحدّث الموقع.",aTitle:"أهلاً، أنا مبارك حسين.",a1:"أصمم المواقع وتطبيقات الويب في الرياض. أسست <b>Rokainbel</b> لأساعد المحلات والصالونات والورش من حولنا على الظهور عبر الإنترنت، بمواقع تعمل بالعربية والإنجليزية وعلى كل جوال.",a2:"وبنيت أيضاً <b>لهجيو</b>، تطبيق ويب يساعد المقيمين على التحدث باللهجة السعودية اليومية. ونضع العناية نفسها في كل موقع نصممه.",cTitle:"تريد أن ترى نشاطك على الإنترنت؟",cSub:"أرسل لنا اسم نشاطك على واتساب، وسنبني نسختك التجريبية ونرسل لك الرابط.",email:"البريد الإلكتروني",foot:"مواقع إلكترونية للأعمال المحلية في الرياض",wa:"مرحباً Rokainbel، أرغب في موقع تجريبي مجاني لنشاطي: "}};
+const HTMLKEYS=new Set(['a1','a2']);
+let L='en';
+function render(){
+  const t=T[L],ar=L==='ar';
+  document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(!t[k])return;if(HTMLKEYS.has(k))el.innerHTML=t[k];else el.textContent=t[k]});
+  document.getElementById('lang').textContent=ar?'English':'العربية';
+  document.querySelectorAll('.wa-link').forEach(a=>a.href='https://wa.me/966567506579?text='+encodeURIComponent(t.wa));
+  document.title=ar?'Rokainbel | مواقع للأعمال في الرياض':'Rokainbel | Websites for Riyadh businesses';
+}
+document.getElementById('lang').onclick=()=>{L=L==='en'?'ar':'en';render()};
+const m=document.getElementById('mand');let g='';
+[[0,8,26,10,'#f5a623'],[30,16,22,6,'#fde8ef']].forEach(([r,n,len,w,f])=>{for(let k=0;k<n;k++)g+=`<path transform="rotate(${k*360/n}) translate(0 ${-r})" d="M0 0C${w} ${-len*.3} ${w*.8} ${-len*.75} 0 ${-len}C${-w*.8} ${-len*.75} ${-w} ${-len*.3} 0 0Z" fill="${f}"/>`});
+for(let k=0;k<24;k++){const a=k*15*Math.PI/180;g+=`<circle cx="${(Math.sin(a)*56).toFixed(1)}" cy="${(-Math.cos(a)*56).toFixed(1)}" r="1.8" fill="#fff"/>`}
+m.innerHTML=g+'<circle r="7" fill="#a3124f" stroke="#f5a623" stroke-width="2"/>';
+render();
+}
+</script>
+</body>
+</html>
