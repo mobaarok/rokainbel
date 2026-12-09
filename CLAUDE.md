@@ -7,7 +7,7 @@ We find local businesses in Riyadh that have no website, build a free demo websi
 - `demos/<business-slug>/index.html`: one demo per business, as a single self-contained HTML file with no build step.
 - `README.md`: the public list of demos. Add a row for every new demo.
 - The site is served by GitHub Pages from `main` (root), so a demo lives at
-  `https://mobaarok.github.io/rokainbel-agency/demos/<business-slug>/`.
+  `https://mobaarok.github.io/rokainbel/demos/<business-slug>/`.
 
 ## Finding leads
 
@@ -36,7 +36,7 @@ We find local businesses in Riyadh that have no website, build a free demo websi
 
 | Business | Folder | Status |
 |---|---|---|
-| Muskan Beauty Salon, Al Wizarat (ladies' salon, 053 986 8999) | `demos/muskan-beauty-salon/` | Live at https://mobaarok.github.io/rokainbel-agency/demos/muskan-beauty-salon/ and as a private artifact at https://claude.ai/artifact/8ZNgRc5vnAHDrCxRR3BB2R; not yet shown to the owner |
+| Muskan Beauty Salon, Al Wizarat (ladies' salon, 053 986 8999) | `demos/muskan-beauty-salon/` | Live at https://mobaarok.github.io/rokainbel/demos/muskan-beauty-salon/ and as a private artifact at https://claude.ai/artifact/8ZNgRc5vnAHDrCxRR3BB2R; not yet shown to the owner |
 
 ## Next leads to build (priority A, no website)
 
