@@ -9,6 +9,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 - `index.html`: the Rokainbel homepage and portfolio (English and Arabic, modern white and cobalt design). Its job is to win clients: every new demo or project gets a case card in its "Work" section.
 - `demos/<business-slug>/index.html`: one demo per business, as a single self-contained HTML file with no build step.
 - `README.md`: the public list of demos. Add a row for every new demo.
+- `assets/brand/`: the Rokainbel logo (SVG and PNG): cobalt #1f3dff tile, white R, coral #ff5a36 dot; wordmark in Space Grotesk Bold, outlined. Use these files, never redraw the logo.
 - `CNAME`: holds `rokainbel.tech`. Don't delete it, or the custom domain disconnects.
 - GitHub Pages serves `main` (root) at https://rokainbel.tech, so a demo lives at
   `https://rokainbel.tech/demos/<business-slug>/`. Domain registered at get.tech; DNS points to GitHub Pages (A records 185.199.108.153, .109.153, .110.153, .111.153; `www` CNAME to mobaarok.github.io).

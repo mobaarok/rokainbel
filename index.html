@@ -6,7 +6,9 @@
 <title>Rokainbel</title>
 <meta name="claude:search" content="Website for Rokainbel, a small web studio in Riyadh that builds bilingual Arabic and English websites for local businesses, with WhatsApp booking. Shows its work, including the Lahjio language-learning startup and a beauty salon demo site, its services, a four-step process and WhatsApp and email contact. Clean white and cobalt design with drawn browser and phone mock-ups, like a modern agency portfolio.">
 <meta name="description" content="Rokainbel builds fast, bilingual Arabic and English websites for local businesses in Riyadh, with WhatsApp booking. Free demo first.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3dff'/%3E%3Cpath d='M10 24V8h7a5 5 0 0 1 0 10h-7m7 0 5 6' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/brand/rokainbel-mark.svg">
+<link rel="apple-touch-icon" href="assets/brand/rokainbel-mark-512.png">
+<meta property="og:image" content="https://rokainbel.tech/assets/brand/rokainbel-logo-stacked.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,8 +34,7 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-inline-end:auto}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--cob);display:grid;place-items:center}
-.logo svg{width:20px;height:20px}
+.logo svg{width:34px;height:34px;flex:none}
 .links a{text-decoration:none;font-weight:500;color:var(--soft);margin-inline-start:22px}
 .links a:hover{color:var(--ink)}
 .lang{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14px "IBM Plex Sans Arabic",Inter,sans-serif;cursor:pointer;min-height:40px}
@@ -152,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V3h5.5a4 4 0 0 1 0 8H5m5.5 0 4.5 6"/></svg></i>Rokainbel</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3dff"/><path d="M21 47V17h12.5a8.75 8.75 0 0 1 0 17.5H21M33 34.5l7.2 9.6" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44.6" cy="47.6" r="5" fill="#ff5a36"/></svg>Rokainbel</a>
   <div class="links"><a href="#work" data-t="nWork">Work</a><a href="#services" data-t="nSvc">Services</a><a href="#process" data-t="nProc">How it works</a><a href="#about" data-t="nAbout">About</a></div>
   <a class="btn pri sm nav-cta" href="#contact" data-t="nCta">Get a free demo</a>
   <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
