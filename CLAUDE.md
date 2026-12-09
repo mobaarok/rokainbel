@@ -41,3 +41,8 @@ We find local businesses in Riyadh that have no website, build a free demo websi
 ## Next leads to build (priority A, no website)
 
 Trim It barbershop, Janadriah's Workshop (car gears), Lams Tailoring, Sahm Al Sura photo studio, Golden Network car rental, Studio Aziz, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
+
+## Pitches
+
+- `pitches/<business-slug>.md`: the WhatsApp pitch for each demo, in English and Arabic, signed Mobarok Hossain (مبارك حسين). First message has no price; the price goes in the follow-up after they reply.
+- Standard pricing: SAR 1,500 setup + SAR 500/year (domain, hosting, small updates); first-client offer SAR 999 + SAR 399/year; or SAR 99/month for 12 months with about SAR 500 setup. Hosting is free on GitHub Pages; a .com domain costs about SAR 45–60/year.
