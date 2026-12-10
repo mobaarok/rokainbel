@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noble Smile Dental Clinic</title>
+<meta name="claude:search" content="Demo website for Noble Smile Dental Clinic in the Al Wurud district of Riyadh, in English and Arabic. Visitors see the clinic's real photos, the treatments it offers, the doctors and topics patients mention in Google reviews, and book an appointment on WhatsApp. Clean clinical white with the clinic's own sky blue and navy, and a smile-arc motif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, precise, reassuring: a clean clinic that runs on time
+   IDEA the clinic's own colours, sky-blue walls and a navy sign, with a smile arc
+   PICTURE real photos of the chair, reception and lounge framed by soft rounded corners
+   COLOUR white ground, navy #12306b leads, sky #4aa3e0 support, pale ice #eaf5fd bands
+   TYPE Readex Pro for Latin and Arabic
+   LAYOUT laptop: text left, photo right with a floating rating card; phone: text, photo, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08142b);--ink:light-dark(#0d1f3f,#e8f1fb);--soft:light-dark(#4f6283,#a8bbd6);--navy:#12306b;--sky:#4aa3e0;--skyink:light-dark(#1f78b8,#7cc2f2);--ice:light-dark(#eaf5fd,#0e2142);--line:light-dark(#d6e6f4,#1f3558);--card:light-dark(#ffffff,#0c1b37);--wa:#128c4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.015em;margin:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--navy);color:#d7e8fb;font-size:13.5px;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{font-weight:600;font-size:19px;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.logo svg{width:34px;height:34px;flex:none}
+nav .links a{text-decoration:none;font-weight:500;margin-inline-start:22px;color:var(--soft)}
+nav .links a:hover{color:var(--ink)}
+.lang{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;font:500 14px "Readex Pro",sans-serif;padding:7px 15px;cursor:pointer;min-height:40px}
+.lang:hover{border-color:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"t pic" "b pic";column-gap:5vw;align-items:center}
+.htext{grid-area:t;align-self:end}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--skyink);font-weight:500;font-size:15.5px;margin:0 0 16px;background:var(--ice);padding:6px 14px;border-radius:999px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.hero h1{font-size:clamp(42px,5.8vw,76px);color:var(--ink)}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--skyink)}
+.lead{font-size:18.5px;max-width:31em;margin:20px 0 0;color:var(--soft)}
+.hbottom{grid-area:b;align-self:start}
+.facts{display:grid;grid-template-columns:repeat(3,max-content);gap:12px 36px;margin:30px 0}
+.facts b{display:block;font-size:30px;font-weight:600;line-height:1.1;color:var(--ink);white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-weight:500;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;min-height:50px;font-family:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.pri:hover{background:#1a4290}
+:root[data-theme=dark] .btn.pri{background:var(--sky);color:#06142c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--sky);color:#06142c}}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sky)}
+.btn:focus-visible,.lang:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.gal button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.pic{grid-area:pic;position:relative;padding:18px 0 34px}
+.pic .frame{border-radius:28px 28px 28px 120px;overflow:hidden;aspect-ratio:4/3.4;background:var(--ice)}
+html[dir=rtl] .pic .frame{border-radius:28px 28px 120px 28px}
+.pic .frame img{width:100%;height:100%;object-fit:cover}
+.pic svg.arc{position:absolute;inset-inline-end:-26px;top:-8px;width:130px;height:130px;color:var(--sky)}
+.rate{position:absolute;inset-inline-start:-22px;bottom:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(18,48,107,.35);display:flex;gap:14px;align-items:center}
+.rate b{font-size:34px;font-weight:600;line-height:1;color:var(--ink)}
+.rate .st{color:#f5b301;letter-spacing:2px;font-size:15px}
+.rate small{display:block;color:var(--soft);font-size:13px}
+.credit{font-size:12px;color:var(--soft);margin:8px 6px 0;text-align:end}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(30px,3.8vw,46px)}
+.sec-head p{margin:0;color:var(--soft);max-width:34em}
+.eyebrow{color:var(--skyink);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+html[lang=ar] .eyebrow{letter-spacing:0}
+.tx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.t .ic{width:48px;height:48px;border-radius:14px;background:var(--ice);display:grid;place-items:center;color:var(--skyink)}
+.t .ic svg{width:26px;height:26px}
+.t h3{font-size:21px}
+.t p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
+.t .pr{font-weight:600;color:var(--ink);border-top:1px dashed var(--line);padding-top:12px;font-size:15.5px}
+.t .pr span{color:var(--soft);font-weight:400}
+.note{font-size:14px;color:var(--soft);margin:22px 0 0}
+.ice{background:var(--ice)}
+.rv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:start}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.doc .av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.doc b{display:block;font-weight:600}
+.doc small{color:var(--soft);font-size:13.5px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 2.5ch;gap:14px 16px;align-items:center}
+.bars .lab{font-weight:500}
+.bars .track{height:20px;background:color-mix(in srgb,var(--sky) 16%,transparent);border-radius:999px;overflow:hidden}
+.bars .fill{height:100%;background:var(--sky);border-radius:999px;display:block}
+.bars .fill.top{background:var(--navy)}
+:root[data-theme=dark] .bars .fill.top{background:#9fd3f7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bars .fill.top{background:#9fd3f7}}
+.bars .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.src{font-size:14px;color:var(--soft);margin-top:18px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:12px}
+.gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--ice)}
+.gal figure.w{grid-column:span 2}
+.gal figure.h{grid-row:span 2}
+.gal{grid-auto-rows:240px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(6,20,44,.78));color:#fff;font-size:14px;font-weight:500}
+.gal figcaption small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+.bv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:stretch}
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px "Readex Pro",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:90px;resize:vertical}
+form .btn{background:var(--wa);color:#fff;justify-content:center}
+form .btn:hover{background:#0f7a40}
+.err{color:#c4253f;font-size:14.5px;min-height:1.2em;margin:0}
+.visit{display:flex;flex-direction:column;gap:18px}
+.visit dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin:0}
+.visit dt{font-weight:600}
+.visit dd{margin:0;color:var(--soft)}
+.visit dd a{color:var(--ink)}
+.hours{display:grid;grid-template-columns:max-content max-content;gap:2px 18px}
+.hours .off{color:#c4253f}
+.map{flex:1;min-height:260px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+footer{background:var(--navy);color:#d7e8fb}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer h3{font-size:22px;color:#fff}
+footer p{margin:4px 0;font-size:15px}
+footer a{color:#fff}
+.ltr{direction:ltr;unicode-bidi:embed;white-space:nowrap}
+@media(max-width:1000px){.tx{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "pic" "b"}.htext{align-self:auto}.pic{margin-top:22px}.rate{inset-inline-start:10px}.pic svg.arc{inset-inline-end:-6px;width:96px;height:96px}.rv,.bv{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){.tx{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}.facts b{font-size:24px}form{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 100%;justify-content:center}.gal{grid-auto-rows:170px}.gal figure.h{grid-row:span 1}.docs{grid-template-columns:minmax(0,1fr)}.visit dl{grid-template-columns:minmax(0,1fr);gap:2px}.visit dd{margin-bottom:10px}.bars{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.5ch;gap:12px 10px}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">Demo website prepared for Noble Smile Dental Clinic. Prices shown are samples until the clinic confirms them.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#12306b"/><path d="M12.5 11.5c2.6-1.6 5 .2 7.5.2s4.9-1.8 7.5-.2c2.7 1.7 2.3 6 1.3 9.3-.9 3-1.4 8.7-3.7 8.7-1.9 0-1.8-5.5-5.1-5.5s-3.2 5.5-5.1 5.5c-2.3 0-2.8-5.7-3.7-8.7-1-3.3-1.4-7.6 1.3-9.3Z" fill="#fff"/><path d="M14 17.5c3.6 2.6 8.4 2.6 12 0" stroke="#4aa3e0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span data-t="name">Noble Smile Dental Clinic</span></a>
+  <div class="links"><a href="#treatments" data-t="nTx">Treatments</a><a href="#reviews" data-t="nRv">Reviews</a><a href="#clinic" data-t="nClinic">The clinic</a><a href="#book" data-t="nBook">Book &amp; visit</a></div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="htext">
+    <p class="kicker"><i></i><span data-t="kicker">Dental and cosmetic clinic in Al Wurud, Riyadh</span></p>
+    <h1><span data-t="h1a">Noble Smile</span><span data-t="h1b">Dental Clinic</span></h1>
+    <p class="lead" data-t="lead">Check-ups, root canals, implants and crowns in a bright, calm clinic. Patients often mention the classy service and doctors who keep to time.</p>
+  </div>
+  <div class="pic">
+    <svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40c18 26 54 26 72 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="40" r="6" fill="currentColor"/><circle cx="86" cy="40" r="6" fill="currentColor"/></svg>
+    <div class="frame"><img id="heroImg" alt="A treatment room at Noble Smile Dental Clinic with a blue dental chair" fetchpriority="high"></div>
+    <div class="rate"><b>4.5</b><div><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><small data-t="rateS">203 Google reviews</small></div></div>
+  </div>
+  <div class="hbottom">
+    <div class="facts">
+      <div><b>4.5&#9733;</b><span data-t="fRating">Google rating</span></div>
+      <div><b>203</b><span data-t="fReviews">Google reviews</span></div>
+      <div><b class="ltr">2–10 PM</b><span data-t="fHours">Saturday to Thursday</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn pri" href="#book"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.5-.7c-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="ctaBook">Book on WhatsApp</span></a>
+      <a class="btn ghost" href="tel:+966112494703"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="ltr">011 249 4703</span></a>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band ice" id="treatments"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="txEye">Treatments</p><h2 data-t="txTitle">Care for every smile</h2></div><p data-t="txSub">From a routine clean to a full implant, planned with you step by step.</p></div>
+  <div class="tx" id="tx"></div>
+  <p class="note" data-t="txNote">Sample prices in Saudi riyals for this demo. Ask on WhatsApp for the clinic's prices and current offers.</p>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap rv">
+  <div>
+    <p class="eyebrow" data-t="rvEye">What patients say</p>
+    <h2 style="font-size:clamp(30px,3.6vw,44px)" data-t="rvTitle">Patients talk most about the classy service</h2>
+    <p style="color:var(--soft);margin:14px 0 0" data-t="rvCount">4.5 out of 5 from 203 reviews on Google Maps.</p>
+    <h3 style="font-size:19px;margin-top:30px" data-t="docTitle">Doctors patients name in their reviews</h3>
+    <div class="docs" id="docs"></div>
+  </div>
+  <div>
+    <div class="bars" id="bars"></div>
+    <p class="src" data-t="rvSrc">Number of Google reviews that mention each topic, counted by Google Maps in December 2026.</p>
+  </div>
+</div></section>
+
+<section class="band ice" id="clinic"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="gEye">Inside the clinic</p><h2 data-t="gTitle">Bright rooms, modern chairs</h2></div><p data-t="gSub">Real photos of the clinic from its Google Maps listing.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="book"><div class="wrap bv">
+  <div>
+    <div class="sec-head" style="margin-bottom:24px"><div><p class="eyebrow" data-t="bEye">Appointments</p><h2 data-t="bTitle">Book a visit</h2></div></div>
+    <form id="f" novalidate>
+      <div><label for="nm" data-t="lName">Your name</label><input id="nm" autocomplete="name"></div>
+      <div><label for="sv" data-t="lService">Treatment</label><select id="sv"></select></div>
+      <div><label for="dt" data-t="lDate">Date</label><input id="dt" type="date"></div>
+      <div><label for="tm" data-t="lTime">Time</label><select id="tm"></select></div>
+      <div class="full"><label for="nt" data-t="lNote">Anything the doctor should know? (optional)</label><textarea id="nt"></textarea></div>
+      <p class="err full" id="err" role="alert"></p>
+      <a class="btn full" id="send" href="https://wa.me/966506652425" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="lSend">Send request on WhatsApp</span></a>
+    </form>
+  </div>
+  <div class="visit">
+    <div class="sec-head" style="margin-bottom:0"><div><p class="eyebrow" data-t="vEye">Find us</p><h2 data-t="vTitle">Visit the clinic</h2></div></div>
+    <dl>
+      <dt data-t="vAddrL">Address</dt><dd data-t="vAddr">Sheikh Abdullah Al Anqari St, Al Wurud, Riyadh 12252</dd>
+      <dt data-t="vHoursL">Hours</dt><dd><div class="hours"><span data-t="vDays">Saturday to Thursday</span><span class="ltr">2:00 – 10:00 PM</span><span data-t="vFri">Friday</span><span class="off" data-t="vClosed">Closed</span></div></dd>
+      <dt data-t="vBookL">Bookings</dt><dd><a class="ltr" href="tel:+966112494703">011 249 4703</a></dd>
+      <dt data-t="vMobL">Mobile</dt><dd><a class="ltr" href="tel:+966506652425">050 665 2425</a></dd>
+    </dl>
+    <div class="map"><iframe title="Map of Noble Smile Dental Clinic, Al Wurud" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=24.7254347,46.6854024&amp;z=16&amp;output=embed"></iframe></div>
+    <a class="btn pri" style="align-self:start" href="https://www.google.com/maps/search/?api=1&query=Noble+Smile+Dental+Clinic+Al+Wurud&query_place_id=ChIJJdsaNMECLz4R4NfCbhCIfd8" target="_blank" rel="noopener" data-t="vDir">Get directions</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><h3 data-t="name">Noble Smile Dental Clinic</h3><p data-t="fTag">Dental and cosmetic clinic, Al Wurud, Riyadh</p></div>
+  <div><p><a class="ltr" href="tel:+966112494703">011 249 4703</a> · <a class="ltr" href="tel:+966506652425">050 665 2425</a></p><p><a href="https://www.instagram.com/noblesmile.0/" target="_blank" rel="noopener">Instagram <span class="ltr">@noblesmile.0</span></a></p></div>
+</div></footer>
+
+<script>
+{
+const WA='966506652425';
+const G='https://lh3.googleusercontent.com/gps-cs-s/';
+const PH={
+ door:G+'ANWiy9QSgeHVe8lBDClkp9nVWAzbNFCFxR_CtY8RKBvvEUY8jno2WJj9oECcAhc_OOIo5FyP6Wrn7fECMQWBSMqaVSUfGvIPSHbHTEjAxyRieG14spTzoemOT9SIN0uufl0rDWaG2S1uH03t2HJc',
+ desk:G+'ANWiy9T9jEi39uH8tBMJ12rEp68LdiCqv8wFGy_UIZnyabTousSXm3ulp26Kyz-otue4tQzcrhQ5djgM9QEXFuWF7s590u-37jBjDR9mCdvsHYBY8QYNgM8XavQRYhCtmxA1Ht70VLVp',
+ chair:G+'ANWiy9T92xSwhsIkIcfrNk2e3P8195sjqW5yFNkvav1oE3R1hyL0se1aR-OHZtbpdEDTsZaEqBnHc3dxj1PG0CN9e_zARq2XpMj9umEdr4vMu1oKcysx9felewRE_DisZD1T3GY6QYUBRQ',
+ wait:G+'ANWiy9Qr_3PzdcWx3FpwVQPTrPcW4tMTWpFAH6DBPdxp1lVc5jrkJei-gUWCd_sX5U8lDZR8VBqA_rEp-M6_jmusJe78CIZiCvj5x1ua6BO5uHlZhXoVwDz-jXVzgLRPZRs_El4RWyj7',
+ lounge:G+'ANWiy9S14WKWevc284kKKsHJTPoJgHTsm0Vx1GSyQE_4Y1DOLDm8gT9MA7dXYNs5x20eOme0Cf_qgroBM7SstT-J9S1xud190RpIK-5kD3R0whgeEMV1SWOMT0PpL3m5jXMrxOoPlmuy',
+ night:G+'ANWiy9TxtZeFEeD-0uJ6LUp5P_RegZOrOi-pn8P_8OhLwj6FVNwT4lTzQWdyd1yDiu-AfdEZ14xluMFEZ2HibczalppPRYm49G-hBP0wi4_sMQdelnwzQJKjLQz3s7mfAV-ZtMvt4NxYJwX0UJY',
+ hall:G+'ANWiy9TPArjY4nYoF5AWHIYxAWPCBXmTZRRCKP1gfOjFbzv61e5k_4NAYlmmkJdnDlfiJQfohNDO_yPk_XAuYZLcdkhQo26JjI7ynYX1Oh_faUw1m6Gy-EdH5gkS8QPDRh31amuR5bzfqw'};
+const GAL=[
+ ['lounge','w h',"Waiting lounge","صالة الانتظار","Hekma Abdat"],
+ ['desk','',"Reception","الاستقبال","Aiman M"],
+ ['door','',"Clinic entrance","مدخل العيادة",""],
+ ['wait','',"Waiting area","منطقة الانتظار","Aiman M"],
+ ['night','',"The building at night","المبنى ليلاً","Сами Альмитаири"]];
+const T={
+en:{demo:"Demo website prepared for Noble Smile Dental Clinic. Prices shown are samples until the clinic confirms them.",name:"Noble Smile Dental Clinic",nTx:"Treatments",nRv:"Reviews",nClinic:"The clinic",nBook:"Book & visit",kicker:"Dental and cosmetic clinic in Al Wurud, Riyadh",h1a:"Noble Smile",h1b:"Dental Clinic",lead:"Check-ups, root canals, implants and crowns in a bright, calm clinic. Patients often mention the classy service and doctors who keep to time.",rateS:"203 Google reviews",fRating:"Google rating",fReviews:"Google reviews",fHours:"Saturday to Thursday",ctaBook:"Book on WhatsApp",txEye:"Treatments",txTitle:"Care for every smile",txSub:"From a routine clean to a full implant, planned with you step by step.",txNote:"Sample prices in Saudi riyals for this demo. Ask on WhatsApp for the clinic's prices and current offers.",rvEye:"What patients say",rvTitle:"Patients talk most about the classy service",rvCount:"4.5 out of 5 from 203 reviews on Google Maps.",docTitle:"Doctors patients name in their reviews",rvSrc:"Number of Google reviews that mention each topic, counted by Google Maps in December 2026.",mentions:"mentioned in {n} reviews",gEye:"Inside the clinic",gTitle:"Bright rooms, modern chairs",gSub:"Real photos of the clinic from its Google Maps listing.",photo:"Photo",gm:"Google Maps",sep:", ",bEye:"Appointments",bTitle:"Book a visit",lName:"Your name",lService:"Treatment",lDate:"Date",lTime:"Time",lNote:"Anything the doctor should know? (optional)",lSend:"Send request on WhatsApp",vEye:"Find us",vTitle:"Visit the clinic",vAddrL:"Address",vAddr:"Sheikh Abdullah Al Anqari St, Al Wurud, Riyadh 12252",vHoursL:"Hours",vDays:"Saturday to Thursday",vFri:"Friday",vClosed:"Closed",vBookL:"Bookings",vMobL:"Mobile",vDir:"Get directions",fTag:"Dental and cosmetic clinic, Al Wurud, Riyadh",cur:"SAR",from:"from",errName:"Please write your name.",errDate:"Please choose a date from today onwards.",errFri:"The clinic is closed on Fridays. Please choose another day.",msg:"Hello Noble Smile Dental Clinic, I would like to book",msgOn:"on",msgAt:"at",msgName:"Name",msgNote:"Note",other:"Not sure yet, I need a check-up"},
+ar:{demo:"موقع تجريبي مُعدّ لعيادات البسمة الثمينة لطب الأسنان. الأسعار المعروضة أمثلة حتى تؤكدها العيادة.",name:"عيادات البسمة الثمينة",nTx:"العلاجات",nRv:"آراء المراجعين",nClinic:"العيادة",nBook:"الحجز والموقع",kicker:"عيادة طب وتجميل الأسنان في حي الورود بالرياض",h1a:"عيادات البسمة",h1b:"الثمينة لطب الأسنان",lead:"الكشف، علاج العصب، الزراعة والتركيبات في عيادة هادئة ومشرقة. كثير من المراجعين يذكرون الخدمة الراقية والتزام الأطباء بالمواعيد.",rateS:"203 مراجعة على جوجل",fRating:"تقييم جوجل",fReviews:"مراجعة على جوجل",fHours:"من السبت إلى الخميس",ctaBook:"احجز عبر واتساب",txEye:"العلاجات",txTitle:"عناية بكل ابتسامة",txSub:"من التنظيف الدوري حتى زراعة الأسنان، بخطة واضحة معك خطوة بخطوة.",txNote:"أسعار تقريبية بالريال السعودي لهذا الموقع التجريبي. اسأل عبر واتساب عن أسعار العيادة والعروض الحالية.",rvEye:"آراء المراجعين",rvTitle:"أكثر ما يذكره المراجعون: الخدمة الراقية",rvCount:"4.5 من 5 من 203 مراجعة على خرائط جوجل.",docTitle:"أطباء ذكرهم المراجعون بالاسم",rvSrc:"عدد مراجعات جوجل التي تذكر كل موضوع، حسب خرائط جوجل في ديسمبر 2026.",mentions:"ذُكر في {n} مراجعات",gEye:"داخل العيادة",gTitle:"غرف مشرقة وكراسي حديثة",gSub:"صور حقيقية للعيادة من صفحتها على خرائط جوجل.",photo:"تصوير",gm:"خرائط جوجل",sep:"، ",bEye:"المواعيد",bTitle:"احجز موعدك",lName:"الاسم",lService:"العلاج",lDate:"التاريخ",lTime:"الوقت",lNote:"هل هناك ما يجب أن يعرفه الطبيب؟ (اختياري)",lSend:"أرسل الطلب عبر واتساب",vEye:"موقعنا",vTitle:"زورونا",vAddrL:"العنوان",vAddr:"شارع الشيخ عبدالله العنقري، حي الورود، الرياض 12252",vHoursL:"ساعات العمل",vDays:"من السبت إلى الخميس",vFri:"الجمعة",vClosed:"مغلق",vBookL:"الحجز",vMobL:"الجوال",vDir:"احصل على الاتجاهات",fTag:"عيادة طب وتجميل الأسنان، حي الورود، الرياض",cur:"ر.س",from:"من",errName:"فضلاً اكتب اسمك.",errDate:"فضلاً اختر تاريخاً من اليوم فصاعداً.",errFri:"العيادة مغلقة يوم الجمعة. فضلاً اختر يوماً آخر.",msg:"مرحباً عيادات البسمة الثمينة، أرغب في حجز",msgOn:"يوم",msgAt:"الساعة",msgName:"الاسم",msgNote:"ملاحظة",other:"لم أقرر بعد، أحتاج كشفاً"}};
+const IC={
+ check:'<path d="M12 5c-2-1.6-4.6-1.6-6 .2-1.6 2-1 5 .1 8 .9 2.5 1 6.8 2.6 6.8 1.4 0 1.5-4 3.3-4s1.9 4 3.3 4c1.6 0 1.7-4.3 2.6-6.8 1.1-3 1.7-6-.1-8-1.4-1.8-4-1.8-5.8-.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.5 10.5 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ fill:'<path d="M12 5c-2-1.6-4.6-1.6-6 .2-1.6 2-1 5 .1 8 .9 2.5 1 6.8 2.6 6.8 1.4 0 1.5-4 3.3-4s1.9 4 3.3 4c1.6 0 1.7-4.3 2.6-6.8 1.1-3 1.7-6-.1-8-1.4-1.8-4-1.8-5.8-.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/>',
+ root:'<path d="M12 4c-2-1.4-4.4-1.2-5.6.5-1.4 2-.7 4.8.3 7.5.9 2.6 1.1 8 2.9 8 1.2 0 1.3-4.5 2.4-4.5s1.2 4.5 2.4 4.5c1.8 0 2-5.4 2.9-8 1-2.7 1.7-5.5.3-7.5C16.4 2.8 14 2.6 12 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ implant:'<path d="M7 4h10c0 3-2 5-5 5S7 7 7 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6M9.5 14h5M10 17h4M11 20h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ crown:'<path d="M5 9l3 3 4-5 4 5 3-3-1.5 8h-11L5 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 20h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ white:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
+const TX=[
+ ['check',"Check-up & cleaning","الكشف والتنظيف","An exam, scale and polish, with clear advice on what comes next.","فحص شامل وتنظيف وتلميع، مع شرح واضح للخطوة التالية.",150],
+ ['fill',"Fillings","الحشوات","Tooth-coloured fillings that repair decay and blend in.","حشوات بلون الأسنان تعالج التسوس وتبدو طبيعية.",250],
+ ['root',"Root canal treatment","علاج العصب","Saves a painful tooth by cleaning and sealing the root.","ينقذ السن المؤلم بتنظيف الجذور وحشوها بإحكام.",800],
+ ['implant',"Dental implants","زراعة الأسنان","Replaces a missing tooth with a fixed, natural-looking implant.","تعويض السن المفقود بزرعة ثابتة بمظهر طبيعي.",3500],
+ ['crown',"Crowns & bridges","التركيبات والجسور","Strong crowns and bridges to restore worn or missing teeth.","تيجان وجسور متينة لترميم الأسنان المتآكلة أو المفقودة.",1200],
+ ['white',"Teeth whitening","تبييض الأسنان","A brighter smile in one visit, done safely in the clinic.","ابتسامة أكثر إشراقاً في جلسة واحدة وبأمان داخل العيادة.",900]];
+const DOCS=[["Dr. Alaa","د. علاء",7],["Dr. Basem","د. باسم",4],["Dr. Hassan","د. حسن",4],["Dr. Obada","د. عبادة",3]];
+const TOPICS=[["Classy service","الخدمة الراقية",8],["Punctuality","الالتزام بالمواعيد",4],["Doctor's honesty","أمانة الطبيب",4],["Dental implants","زراعة الأسنان",3],["Root canal","علاج العصب",2],["Crowns & fittings","التركيبات",2]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('heroImg').src=PH.chair+'=w1100-k-no';
+let L='en';
+function render(){
+  const t=T[L],ar=L==='ar';
+  document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(t[k])el.textContent=t[k]});
+  document.title=t.name;
+  $('lang').textContent=ar?'English':'العربية';
+  $('tx').innerHTML=TX.map(x=>`<article class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[0]]}</svg></div><h3>${esc(ar?x[2]:x[1])}</h3><p>${esc(ar?x[4]:x[3])}</p><div class="pr"><span>${esc(t.from)}</span> ${x[5].toLocaleString('en')} ${esc(t.cur)}</div></article>`).join('');
+  $('docs').innerHTML=DOCS.map(d=>`<div class="doc"><span class="av">${esc((ar?d[1]:d[0]).replace(/^(Dr\. |د\. )/,'').charAt(0))}</span><div><b>${esc(ar?d[1]:d[0])}</b><small>${esc(t.mentions.replace('{n}',d[2]))}</small></div></div>`).join('');
+  const max=Math.max(...TOPICS.map(x=>x[2]));
+  $('bars').innerHTML=TOPICS.map((x,i)=>`<span class="lab">${esc(ar?x[1]:x[0])}</span><span class="track"><span class="fill${i?'':' top'}" style="width:${x[2]/max*100}%"></span></span><span class="n">${x[2]}</span>`).join('');
+  $('gal').innerHTML=GAL.map(g=>`<figure class="${g[1]}"><img loading="lazy" src="${PH[g[0]]}=w${g[1].includes('w')?1000:700}-k-no" alt="${esc(ar?g[3]:g[2])}"><figcaption>${esc(ar?g[3]:g[2])}<small>${esc(t.photo)}: ${g[4]?`<bdi>${esc(g[4])}</bdi>${t.sep}`:''}${esc(t.gm)}</small></figcaption></figure>`).join('');
+  const sv=$('sv'),keep=sv.selectedIndex;
+  sv.innerHTML=TX.map(x=>`<option>${esc(ar?x[2]:x[1])}</option>`).join('')+`<option>${esc(t.other)}</option>`;
+  if(keep>=0)sv.selectedIndex=keep;
+  const tm=$('tm'),kt=tm.selectedIndex,hrs=[];
+  for(let h=14;h<=21;h++)for(const m of['00','30'])hrs.push(`${h-12}:${m} ${ar?'م':'PM'}`);
+  tm.innerHTML=hrs.map(x=>`<option>${x}</option>`).join('');if(kt>=0)tm.selectedIndex=kt;
+}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const isFri=v=>new Date(v+'T12:00').getDay()===5;
+const dt=$('dt');dt.min=today();{const d=new Date();if(d.getDay()===5)d.setDate(d.getDate()+1);dt.value=iso(d)}
+$('lang').onclick=()=>{L=L==='en'?'ar':'en';render();link()};
+const send=$('send'),f=$('f');
+function link(){const t=T[L],nm=$('nm').value.trim(),note=$('nt').value.trim();
+  const msg=`${t.msg}: ${$('sv').value}\n${t.msgOn} ${dt.value} ${t.msgAt} ${$('tm').value}\n${t.msgName}: ${nm}${note?`\n${t.msgNote}: ${note}`:''}`;
+  send.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+f.addEventListener('input',link);f.addEventListener('change',link);
+f.onsubmit=e=>e.preventDefault();
+send.onclick=e=>{const t=T[L],err=$('err');link();
+  if(!$('nm').value.trim()){e.preventDefault();err.textContent=t.errName;return}
+  if(!dt.value||dt.value<today()){e.preventDefault();err.textContent=t.errDate;return}
+  if(isFri(dt.value)){e.preventDefault();err.textContent=t.errFri;return}
+  err.textContent=''};
+render();link();
+}
+</script>
+</body>
+</html>

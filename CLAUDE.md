@@ -17,15 +17,17 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 ## Finding leads
 
 - The lead list is `private/riyadh-leads-no-website.csv`. It lists businesses and their phone numbers. It is committed, so it is public on GitHub and on rokainbel.tech.
-- Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link.
+- Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link, Status (empty until contacted; "Done: ..." once messaged).
 - How to check a business: open its Google Maps place page (`https://www.google.com/maps/place/?q=place_id:<ID>&hl=en`). The website link is the element `a[data-item-id="authority"]`. Search result cards don't show it, so each listing has to be opened.
-- Categories that usually have no website: tailors, barbershops, photo studios, AC technicians, small restaurants, small car rental offices, upholstery shops, small laundries.
+- Categories that usually have no website: photo studios, AC technicians, small restaurants, small car rental offices, upholstery shops.
+- **Skip tailors, barbershops and laundries.** Don't add them to the lead list and don't build demos for them. They were removed from the list on 2026-12-10.
 - Categories that usually do: dental clinics, ladies' salons, cleaning companies, bakeries. Pitch these a redesign, not a first website.
 
 ## Rules for every demo
 
 - English and Arabic, with a language toggle; Arabic switches the page to right-to-left (`dir="rtl"`).
 - Use only real facts from the business's Google Maps listing: name, address, phone, hours, rating, review count, and the review topics Google counts.
+- Photos: use the business's own photos from its Google Maps listing (hotlink the `lh3.googleusercontent.com` URL with a size suffix such as `=w1100-k-no`) and credit the uploader under each one. Instagram image links expire, so don't hotlink them.
 - Never invent testimonials, awards or results. Don't copy review text.
 - Prices are samples unless the owner gave them. Keep the banner at the top saying so.
 - Booking goes to WhatsApp: a form that builds a `https://wa.me/966<number>?text=...` link. Show phone numbers as text too.
@@ -42,10 +44,11 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 | Business | Folder | Status |
 |---|---|---|
 | Muskan Beauty Salon, Al Wizarat (ladies' salon, 053 986 8999) | `demos/muskan-beauty-salon/` | Live at https://rokainbel.tech/demos/muskan-beauty-salon/ and as a private artifact at https://claude.ai/artifact/8ZNgRc5vnAHDrCxRR3BB2R; messaged on WhatsApp, they do not need a website (2026-12-10) |
+| Noble Smile Dental Clinic, Al Wurud (dental clinic, 011 249 4703 / 050 665 2425) | `demos/noble-smile-dental-clinic/` | Built 2026-12-10, not yet shown to the owner. Uses real photos hotlinked from the Google Maps listing (credited on the page). Instagram @noblesmile.0 lists WhatsApp as 050 655 2425, which differs from Google and the clinic sign (050 665 2425); the demo uses 050 665 2425. No artifact copy yet |
 
 ## Next leads to build (priority A, no website)
 
-Trim It barbershop, Janadriah's Workshop (car gears), Lams Tailoring, Sahm Al Sura photo studio, Golden Network car rental, Studio Aziz, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
+Janadriah's Workshop (car gears), Sahm Al Sura photo studio, Golden Network car rental, Studio Aziz, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
 
 ## Pitches and pricing (in `private/`, but public)
 
