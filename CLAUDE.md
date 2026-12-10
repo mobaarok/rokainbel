@@ -16,7 +16,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 
 ## Finding leads
 
-- The lead list is `riyadh-leads-no-website.csv` in the parent folder (`../`), **outside this repo on purpose**. It lists businesses and their phone numbers: never commit it here.
+- The lead list is `private/riyadh-leads-no-website.csv`. The `private/` folder is gitignored **on purpose**. It lists businesses and their phone numbers: never commit it here.
 - Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link.
 - How to check a business: open its Google Maps place page (`https://www.google.com/maps/place/?q=place_id:<ID>&hl=en`). The website link is the element `a[data-item-id="authority"]`. Search result cards don't show it, so each listing has to be opened.
 - Categories that usually have no website: tailors, barbershops, photo studios, AC technicians, small restaurants, small car rental offices, upholstery shops, small laundries.
@@ -35,7 +35,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 ## Two copies of each demo
 
 - **GitHub Pages copy** (this repo): can use a live Google Maps `<iframe>` and `tel:` links.
-- **claude.ai private artifact copy**: the artifact sandbox blocks iframes and `window.open`, so that copy uses a drawn map card and a plain `<a href>` for the WhatsApp button. The working copy for the artifact is in `../demo-sites/<business-slug>/`.
+- **claude.ai private artifact copy**: the artifact sandbox blocks iframes and `window.open`, so that copy uses a drawn map card and a plain `<a href>` for the WhatsApp button. The working copy for the artifact is in `private/demo-sites/<business-slug>/`.
 
 ## Demos so far
 
@@ -47,9 +47,9 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 
 Trim It barbershop, Janadriah's Workshop (car gears), Lams Tailoring, Sahm Al Sura photo studio, Golden Network car rental, Studio Aziz, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
 
-## Pitches and pricing (private, outside this repo)
+## Pitches and pricing (private, gitignored)
 
-This repo is public, so pitches and prices live in the parent folder (`../`), never here:
+This repo is public, so pitches and prices live in the gitignored `private/` folder, never in tracked files:
 
-- `../pitches/<business-slug>.md`: the WhatsApp pitch for each demo, in English and Arabic, signed Mobarok Hossain (مبارك حسين).
-- `../pricing.md`: standard prices and offers. Read it before writing a pitch.
+- `private/pitches/<business-slug>.md`: the WhatsApp pitch for each demo, in English and Arabic, signed Mobarok Hossain (مبارك حسين).
+- `private/pricing.md`: standard prices and offers. Read it before writing a pitch.
