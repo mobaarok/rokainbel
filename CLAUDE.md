@@ -44,7 +44,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 | Business | Folder | Status |
 |---|---|---|
 | Muskan Beauty Salon, Al Wizarat (ladies' salon, 053 986 8999) | `demos/muskan-beauty-salon/` | Live at https://rokainbel.tech/demos/muskan-beauty-salon/ and as a private artifact at https://claude.ai/artifact/8ZNgRc5vnAHDrCxRR3BB2R; messaged on WhatsApp, they do not need a website (2026-12-10) |
-| Noble Smile Dental Clinic, Al Wurud (dental clinic, 011 249 4703 / 050 665 2425) | `demos/noble-smile-dental-clinic/` | Built 2026-12-10, not yet shown to the owner. Uses real photos hotlinked from the Google Maps listing (credited on the page). Instagram @noblesmile.0 lists WhatsApp as 050 655 2425, which differs from Google and the clinic sign (050 665 2425); the demo uses 050 665 2425. No artifact copy yet |
+| Noble Smile Dental Clinic, Al Wurud (dental clinic, 011 249 4703 / 050 665 2425) | `demos/noble-smile-dental-clinic/` | Built 2026-12-10, not yet shown to the owner. Pitch in `private/pitches/noble-smile-dental-clinic.md`. **If they decline, delete the demo** (folder, README row, homepage card) as the pitch file describes. Uses real photos hotlinked from the Google Maps listing (credited on the page). Instagram @noblesmile.0 lists WhatsApp as 050 655 2425, which differs from Google and the clinic sign (050 665 2425); the demo uses 050 665 2425. No artifact copy yet |
 
 ## Next leads to build (priority A, no website)
 
