@@ -16,7 +16,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 
 ## Finding leads
 
-- The lead list is `private/riyadh-leads-no-website.csv`. The `private/` folder is gitignored **on purpose**. It lists businesses and their phone numbers: never commit it here.
+- The lead list is `private/riyadh-leads-no-website.csv`. It lists businesses and their phone numbers. It is committed, so it is public on GitHub and on rokainbel.tech.
 - Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link.
 - How to check a business: open its Google Maps place page (`https://www.google.com/maps/place/?q=place_id:<ID>&hl=en`). The website link is the element `a[data-item-id="authority"]`. Search result cards don't show it, so each listing has to be opened.
 - Categories that usually have no website: tailors, barbershops, photo studios, AC technicians, small restaurants, small car rental offices, upholstery shops, small laundries.
@@ -47,9 +47,9 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 
 Trim It barbershop, Janadriah's Workshop (car gears), Lams Tailoring, Sahm Al Sura photo studio, Golden Network car rental, Studio Aziz, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
 
-## Pitches and pricing (private, gitignored)
+## Pitches and pricing (in `private/`, but public)
 
-This repo is public, so pitches and prices live in the gitignored `private/` folder, never in tracked files:
+Pitches and prices live in the `private/` folder. The folder is committed, so despite its name it is public on GitHub and on rokainbel.tech:
 
 - `private/pitches/<business-slug>.md`: the WhatsApp pitch for each demo, in English and Arabic, signed Mobarok Hossain (مبارك حسين).
 - `private/pricing.md`: standard prices and offers. Read it before writing a pitch.
