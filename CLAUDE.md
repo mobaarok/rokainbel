@@ -37,7 +37,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 ## Two copies of each demo
 
 - **GitHub Pages copy** (this repo): can use a live Google Maps `<iframe>` and `tel:` links.
-- **claude.ai private artifact copy**: the artifact sandbox blocks iframes and `window.open`, so that copy uses a drawn map card and a plain `<a href>` for the WhatsApp button. The working copy for the artifact is in `private/demo-sites/<business-slug>/`.
+- **claude.ai private artifact copy**: the artifact sandbox blocks iframes and `window.open`, so that copy uses a drawn map card and a plain `<a href>` for the WhatsApp button. No local copy of the artifact version is kept; the copy in `demos/` is the only one in this repo.
 
 ## Demos so far
 
