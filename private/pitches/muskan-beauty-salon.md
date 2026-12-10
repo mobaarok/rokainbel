@@ -3,7 +3,7 @@
 - Business: Muskan Beauty Salon, Al Wizarat, Riyadh
 - WhatsApp: 053 986 8999
 - Live demo: https://rokainbel.tech/demos/muskan-beauty-salon/
-- Status: not sent yet
+- Status: messaged on WhatsApp; they said they do not need a website (2026-12-10). Do not follow up.
 
 Send the first message (English first; the team is Indian). Send the price only after they reply with interest.
 
