@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janadriah's Workshop</title>
+<meta name="claude:search" content="Demo website for Janadriah's Workshop (Basmat Al-Janadriyah), an automatic gearbox and mechanical repair garage in the Al Sina'iyah industrial area of Riyadh, in English and Arabic. Lists transmission overhaul, repair and clutch work, shows real workshop photos and what Google reviewers mention most, and books a car in on WhatsApp. Charcoal and steel with the signal yellow and red of the shop sign and an automatic gear selector motif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE direct, honest, practical: a busy garage that tells you what's wrong
+   IDEA the automatic gear selector, P R N D, and the yellow-and-red shop sign
+   PICTURE the workshop bays behind a dark steel band, a glowing gear selector beside the title
+   COLOUR charcoal #17181b leads, steel greys, signal yellow #ffc21a action, sign red #e5322d accent
+   TYPE Barlow Condensed + Barlow (Latin); Cairo (Arabic)
+   LAYOUT laptop: dark hero with title left and selector right over the photo; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#101113);--ink:light-dark(#17181b,#eeeeec);--soft:light-dark(#585b62,#a3a6ad);--steel:light-dark(#e4e5e2,#1c1e22);--card:light-dark(#ffffff,#17191c);--line:light-dark(#d5d6d2,#2c2f34);--char:#17181b;--yel:#ffc21a;--red:#e5322d;--wa:#128c4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Cairo,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:Cairo,sans-serif;font-weight:800;text-transform:none;line-height:1.3}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--yel);color:#17181b;font-size:13.5px;font-weight:500;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--char);color:#fff;border-bottom:3px solid var(--yel)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:11px max(5vw,16px)}
+.logo{text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+html[lang=ar] .logo{font-family:Cairo,sans-serif;text-transform:none;font-size:19px}
+.logo svg{width:34px;height:34px;flex:none}
+nav .links a{color:#c9cbd0;text-decoration:none;font-weight:500;margin-inline-start:22px}
+nav .links a:hover{color:var(--yel)}
+.lang{background:transparent;color:#fff;border:1.5px solid #4a4d55;border-radius:6px;font:600 14px Cairo,Barlow,sans-serif;padding:7px 14px;cursor:pointer;min-height:40px}
+.lang:hover{border-color:var(--yel)}
+.hero{position:relative;background:var(--char);color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.32}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17181b 30%,rgba(23,24,27,.55));pointer-events:none}
+html[dir=rtl] .hero::after{background:linear-gradient(270deg,#17181b 30%,rgba(23,24,27,.55))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5vw;align-items:center}
+.tagline{display:inline-flex;align-items:center;gap:10px;color:var(--yel);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}
+html[lang=ar] .tagline{letter-spacing:0;font-size:16px}
+.tagline i{width:26px;height:3px;background:var(--red)}
+.hero h1{font-size:clamp(50px,7.4vw,104px)}
+.hero h1 span{display:block;color:var(--yel)}
+.lead{font-size:19px;max-width:32em;margin:22px 0 0;color:#d4d6da}
+.facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin:30px 0}
+.facts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1;color:#fff}
+.facts span{font-size:14px;color:#a9acb3}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:8px;padding:13px 24px;font-weight:600;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;min-height:50px;font-family:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:var(--yel);color:#17181b}
+.btn.pri:hover{background:#ffd34f}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #5a5d65}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--yel)}
+.btn:focus-visible,.lang:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.shifter{width:150px;background:linear-gradient(#2a2c31,#1d1f23);border:1px solid #3a3d44;border-radius:28px;padding:22px 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),0 30px 60px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.shifter .g{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;line-height:1;width:72px;height:56px;display:grid;place-items:center;color:#5c6069;border-radius:10px;position:relative;z-index:1;transition:color .3s}
+.shifter .g.on{color:#17181b}
+.shifter .knob{position:absolute;left:39px;width:72px;height:56px;border-radius:10px;background:var(--yel);box-shadow:0 0 28px rgba(255,194,26,.55);transition:top .5s cubic-bezier(.6,.1,.2,1)}
+.shifter small{color:#7d818a;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.shifter .knob,.shifter .g{transition:none}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(38px,5vw,62px)}
+.sec-head p{margin:0;color:var(--soft);max-width:34em}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--red);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.eyebrow i{width:22px;height:3px;background:var(--yel)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.s::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--yel)}
+.s .tag{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1;width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:var(--char);color:var(--yel);margin-bottom:6px}
+.s h3{font-size:27px}
+html[lang=ar] .s h3{font-size:21px}
+.s p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
+.s .pr{font-weight:600;border-top:1px dashed var(--line);padding-top:12px}
+.s .pr span{color:var(--soft);font-weight:400}
+.note{font-size:14px;color:var(--soft);margin:22px 0 0}
+.steel{background:var(--steel)}
+.rv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5vw;align-items:start}
+.big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(96px,11vw,150px);line-height:.9}
+.stars{color:var(--yel);font-size:26px;letter-spacing:3px;-webkit-text-stroke:.5px #b88600}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 2ch;gap:13px 16px;align-items:center}
+.bars .lab{font-weight:500}
+.bars .track{height:18px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:4px;overflow:hidden}
+.bars .fill{height:100%;background:var(--ink);border-radius:4px;display:block;opacity:.75}
+.bars .fill.top{background:var(--red);opacity:1}
+.bars .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.src{font-size:14px;color:var(--soft);margin-top:18px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:10px}
+.gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:var(--steel)}
+.gal figure.w{grid-column:span 2}
+.gal figure.h{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(10,10,12,.85));color:#fff;font-size:14px;font-weight:600}
+.gal figcaption small{display:block;font-weight:400;font-size:11.5px;opacity:.8}
+.bv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:stretch}
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Barlow,Cairo,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:50px}
+html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:Cairo,sans-serif}
+textarea{min-height:96px;resize:vertical}
+form .btn{background:var(--wa);color:#fff;justify-content:center}
+form .btn:hover{background:#0f7a40}
+.err{color:var(--red);font-size:14.5px;min-height:1.2em;margin:0}
+.visit{display:flex;flex-direction:column;gap:18px}
+.visit dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin:0}
+.visit dt{font-weight:600}
+.visit dd{margin:0;color:var(--soft)}
+.visit dd a{color:var(--ink)}
+.hours{display:grid;grid-template-columns:max-content max-content;gap:2px 18px}
+.hours .off{color:var(--red)}
+.map{flex:1;min-height:260px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.visit .btn.pri{align-self:start}
+footer{background:var(--char);color:#c9cbd0;border-top:3px solid var(--yel)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer h3{font-size:28px;color:#fff}
+footer p{margin:4px 0;font-size:15px}
+footer a{color:#fff}
+.ltr{direction:ltr;unicode-bidi:embed;white-space:nowrap}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.shifter{flex-direction:row;width:auto;justify-self:start;padding:10px 12px;border-radius:16px;gap:4px}.shifter .g{width:54px;height:46px;font-size:28px}.shifter .knob{top:10px!important;width:54px;height:46px;transition:left .5s cubic-bezier(.6,.1,.2,1)}.shifter small{display:none}.rv,.bv{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.hero::after{background:linear-gradient(#17181b 20%,rgba(23,24,27,.7))!important}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 100%;justify-content:center}.gal{grid-auto-rows:160px;gap:8px}.gal figure.h{grid-row:span 1}.bars{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2ch;gap:12px 10px}.visit dl{grid-template-columns:minmax(0,1fr);gap:2px}.visit dd{margin-bottom:10px}.facts{gap:12px 22px}.facts b{font-size:30px}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">Demo website prepared for Janadriah's Workshop. Prices shown are samples until the workshop confirms them.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#ffc21a"/><g fill="none" stroke="#17181b" stroke-width="2.6" stroke-linecap="round"><path d="M13 10v20M27 10v20M13 20h14"/></g><circle cx="13" cy="10" r="2.8" fill="#e5322d"/><circle cx="27" cy="30" r="2.8" fill="#17181b"/></svg><span data-t="name">Janadriah's Workshop</span></a>
+  <div class="links"><a href="#services" data-t="nSvc">Services</a><a href="#reviews" data-t="nRv">Reviews</a><a href="#garage" data-t="nGarage">The garage</a><a href="#book" data-t="nBook">Book &amp; visit</a></div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
+</div></nav>
+
+<header class="hero band" id="top">
+  <div class="bg" id="heroBg"></div>
+  <div class="wrap">
+    <div>
+      <p class="tagline"><i></i><span data-t="tagline">Automatic gearbox specialists · Al Sina'iyah</span></p>
+      <h1><span data-t="h1a" style="color:#fff">Gearbox trouble?</span><span data-t="h1b">We fix it right.</span></h1>
+      <p class="lead" data-t="lead">Transmission overhaul, repair and maintenance, clutch work and mechanical faults for all car makes. Drivers mention most our fault repair and gearbox overhauls.</p>
+      <div class="facts">
+        <div><b>4.5&#9733;</b><span data-t="fRating">Google rating</span></div>
+        <div><b>250</b><span data-t="fReviews">Google reviews</span></div>
+        <div><b class="ltr" data-t="hrsV">8 AM–8 PM</b><span data-t="fHours">Saturday to Thursday</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn pri" href="#book"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.5-.7c-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="ctaBook">Book your car in</span></a>
+        <a class="btn ghost" href="tel:+966566166944"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="ltr">056 616 6944</span></a>
+      </div>
+    </div>
+    <div class="shifter" id="shifter" aria-hidden="true"><span class="knob" id="knob"></span><span class="g">P</span><span class="g">R</span><span class="g">N</span><span class="g">D</span><small>auto</small></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="services"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow"><i></i><span data-t="sEye">Services</span></p><h2 data-t="sTitle">Gearboxes first. Everything else too.</h2></div><p data-t="sSub">Tell us the symptom and your car. We find the fault and explain it before we start.</p></div>
+  <div class="svc" id="svc"></div>
+  <p class="note" data-t="sNote">Sample prices in Saudi riyals for this demo. The final price depends on the car and the fault: ask on WhatsApp.</p>
+</div></section>
+
+<section class="band steel" id="reviews"><div class="wrap rv">
+  <div>
+    <p class="eyebrow"><i></i><span data-t="rvEye">What drivers say</span></p>
+    <h2 style="font-size:clamp(34px,4.4vw,54px)" data-t="rvTitle">Known for fixing the fault, not guessing</h2>
+    <div style="display:flex;align-items:end;gap:18px;margin-top:22px"><span class="big">4.5</span><div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div data-t="rvCount">from 250 reviews on Google Maps</div></div></div>
+  </div>
+  <div>
+    <div class="bars" id="bars"></div>
+    <p class="src" data-t="rvSrc">Number of Google reviews that mention each topic, counted by Google Maps in December 2026.</p>
+  </div>
+</div></section>
+
+<section class="band" id="garage"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow"><i></i><span data-t="gEye">The garage</span></p><h2 data-t="gTitle">Lifts, bays and busy hands</h2></div><p data-t="gSub">Real photos the workshop posted on its Google Maps listing.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band steel" id="book"><div class="wrap bv">
+  <div>
+    <div class="sec-head" style="margin-bottom:24px"><div><p class="eyebrow"><i></i><span data-t="bEye">Book</span></p><h2 data-t="bTitle">Book your car in</h2></div></div>
+    <form id="f" novalidate>
+      <div><label for="nm" data-t="lName">Your name</label><input id="nm" autocomplete="name"></div>
+      <div><label for="car" data-t="lCar">Car make, model and year</label><input id="car" placeholder="Toyota Camry 2018"></div>
+      <div><label for="sv" data-t="lService">Service</label><select id="sv"></select></div>
+      <div><label for="dt" data-t="lDate">Date</label><input id="dt" type="date"></div>
+      <div class="full"><label for="tm" data-t="lTime">Time</label><select id="tm"></select></div>
+      <div class="full"><label for="nt" data-t="lNote">What is the car doing? (optional)</label><textarea id="nt"></textarea></div>
+      <p class="err full" id="err" role="alert"></p>
+      <a class="btn full" id="send" href="https://wa.me/966566166944" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="lSend">Send on WhatsApp</span></a>
+    </form>
+  </div>
+  <div class="visit">
+    <div class="sec-head" style="margin-bottom:0"><div><p class="eyebrow"><i></i><span data-t="vEye">Find us</span></p><h2 data-t="vTitle">Visit the workshop</h2></div></div>
+    <dl>
+      <dt data-t="vAddrL">Address</dt><dd data-t="vAddr">Al Saman, Al Sina'iyah (industrial area), Riyadh 12871</dd>
+      <dt data-t="vHoursL">Hours</dt><dd><div class="hours"><span data-t="vDays">Saturday to Thursday</span><span class="ltr">8 AM – 8 PM</span><span data-t="vFri">Friday</span><span class="off" data-t="vClosed">Closed</span></div></dd>
+      <dt data-t="vPhoneL">Phone &amp; WhatsApp</dt><dd><a class="ltr" href="tel:+966566166944">056 616 6944</a></dd>
+      <dt data-t="vAccL">Access</dt><dd data-t="vAcc">Wheelchair-accessible entrance</dd>
+    </dl>
+    <div class="map"><iframe title="Map of Janadriah's Workshop, Al Sina'iyah" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=24.6349006,46.7395681&amp;z=16&amp;output=embed"></iframe></div>
+    <a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=Janadriah%27s+Workshop+Riyadh&query_place_id=ChIJ0ZJaad0FLz4RBsgrljSxoJQ" target="_blank" rel="noopener" data-t="vDir">Get directions</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><h3 data-t="name">Janadriah's Workshop</h3><p data-t="fTag">Automatic gearbox and mechanical repairs, Al Sina'iyah, Riyadh</p></div>
+  <div><p><a class="ltr" href="tel:+966566166944">056 616 6944</a></p><p data-t="fOpen">Saturday to Thursday, 8 AM to 8 PM</p></div>
+</div></footer>
+
+<script>
+{
+const WA='966566166944';
+const G='https://lh3.googleusercontent.com/gps-cs-s/';
+const PH={
+ bays:'ANWiy9QwCOnCOelOmOwMjknfrLwRbSO7tV1YX-Nx3VWzs3UDpuydggq1lkPQzpmkwAMdl-Ro5N9LsJ_2J3wbgtHYLqSS1CRT58t7K0_z6kIBJOK8xzIea01QOIjD2mbRqfVvNNdegpgulan_V6F7',
+ sign:'ANWiy9R3Iklwlh0x_xujGuY5rIOukxg1Y-EvCpK0X-fNa4egJD4kOtdXfTGmURnjNkv6m5NG8hv1tAa-EBMYdTH2p4BmJKqOuBVGkFFT4PVZzepw6QmuIkoGZ5Qhqns1GyZucHVAqp8',
+ lift:'ANWiy9TchvJT83wzw1vDPmNur-Lw6YEUx74renZl0jlHmxJLsQmkdHwPZv1YNM4hLmnLJo1eygjw_BXKR7-jJKei87HMlGA4_E13-oqhwoWswX27cc3Ah8dGjrGbFPGcIcwVqU_tRzlh',
+ wide:'ANWiy9Rcntjk3gdyQTFKixzLtR_TMljFCk08DUu_R4nTgprrrJv7iiLqimfEh4cbNBMSeg6JlhTfeR45D2qPXaz81i3hADLtkdhvtpFMWtIhLiVQBkqrrjzcSXT4qmUvjBLaxdHPfKtJHh_vlEDr',
+ hero:'ANWiy9TnjMOAjh8Re7vQ18A1Uajq1CVEO_1T4Dop9BtzkpFPNZKkWzyFj_rSYuZhteerRy-0mn4eVt5UkemWtAwqCWelClctsVKmjRPbfLuUfowcpLoFkkw252FJUY90Osn9BjzT0a2ppAqCO9c2'};
+const GAL=[['lift','w h',"On the lift","على الرافعة"],['sign','',"The shop sign","لوحة الورشة"],['hero','',"Inside the workshop","داخل الورشة"],['wide','w',"The workshop floor","أرضية الورشة","Abdul sulaimy"]];
+const T={
+en:{demo:"Demo website prepared for Janadriah's Workshop. Prices shown are samples until the workshop confirms them.",name:"Janadriah's Workshop",nSvc:"Services",nRv:"Reviews",nGarage:"The garage",nBook:"Book & visit",tagline:"Automatic gearbox specialists · Al Sina'iyah",h1a:"Gearbox trouble?",h1b:"We fix it right.",lead:"Transmission overhaul, repair and maintenance, clutch work and mechanical faults for all car makes. Drivers mention most our fault repair and gearbox overhauls.",fRating:"Google rating",fReviews:"Google reviews",fHours:"Saturday to Thursday",hrsV:"8 AM–8 PM",ctaBook:"Book your car in",sEye:"Services",sTitle:"Gearboxes first. Everything else too.",sSub:"Tell us the symptom and your car. We find the fault and explain it before we start.",sNote:"Sample prices in Saudi riyals for this demo. The final price depends on the car and the fault: ask on WhatsApp.",rvEye:"What drivers say",rvTitle:"Known for fixing the fault, not guessing",rvCount:"from 250 reviews on Google Maps",rvSrc:"Number of Google reviews that mention each topic, counted by Google Maps in December 2026.",gEye:"The garage",gTitle:"Lifts, bays and busy hands",gSub:"Real photos the workshop posted on its Google Maps listing.",credit:"Photo: the workshop, Google Maps",photo:"Photo",gm:"Google Maps",sep:", ",bEye:"Book",bTitle:"Book your car in",lName:"Your name",lCar:"Car make, model and year",lService:"Service",lDate:"Date",lTime:"Time",lNote:"What is the car doing? (optional)",lSend:"Send on WhatsApp",vEye:"Find us",vTitle:"Visit the workshop",vAddrL:"Address",vAddr:"Al Saman, Al Sina'iyah (industrial area), Riyadh 12871",vHoursL:"Hours",vDays:"Saturday to Thursday",vFri:"Friday",vClosed:"Closed",vPhoneL:"Phone & WhatsApp",vAccL:"Access",vAcc:"Wheelchair-accessible entrance",vDir:"Get directions",fTag:"Automatic gearbox and mechanical repairs, Al Sina'iyah, Riyadh",fOpen:"Saturday to Thursday, 8 AM to 8 PM",cur:"SAR",from:"from",check:"after inspection",errName:"Please write your name.",errCar:"Please write your car's make and model.",errDate:"Please choose a date from today onwards.",errFri:"The workshop is closed on Fridays. Please choose another day.",msg:"Hello Janadriah's Workshop, I would like to book my car in",msgCar:"Car",msgSvc:"Service",msgOn:"Date",msgAt:"at",msgName:"Name",msgNote:"Problem",other:"Not sure, please check the car"},
+ar:{demo:"موقع تجريبي مُعدّ لورشة بصمة الجنادرية. الأسعار المعروضة أمثلة حتى تؤكدها الورشة.",name:"ورشة بصمة الجنادرية",nSvc:"الخدمات",nRv:"آراء العملاء",nGarage:"الورشة",nBook:"الحجز والموقع",tagline:"متخصصون في القير الأوتوماتيك · الصناعية",h1a:"مشكلة في القير؟",h1b:"نصلحها صح.",lead:"توضيب وإصلاح وصيانة القير، تغيير الكلتش والأعطال الميكانيكية لجميع أنواع السيارات. أكثر ما يذكره العملاء: إصلاح الأعطال وتوضيب القير.",fRating:"تقييم جوجل",fReviews:"مراجعة على جوجل",fHours:"من السبت إلى الخميس",hrsV:"8 ص – 8 م",ctaBook:"احجز موعد لسيارتك",sEye:"الخدمات",sTitle:"القير أولاً، وكل شيء بعده.",sSub:"أخبرنا بالمشكلة ونوع سيارتك. نحدد العطل ونشرحه لك قبل أن نبدأ.",sNote:"أسعار تقريبية بالريال السعودي لهذا الموقع التجريبي. السعر النهائي حسب السيارة والعطل: اسأل عبر واتساب.",rvEye:"آراء العملاء",rvTitle:"معروفون بإصلاح العطل، لا بالتخمين",rvCount:"من 250 مراجعة على خرائط جوجل",rvSrc:"عدد مراجعات جوجل التي تذكر كل موضوع، حسب خرائط جوجل في ديسمبر 2026.",gEye:"الورشة",gTitle:"رافعات وأماكن صيانة وأيدٍ لا تتوقف",gSub:"صور حقيقية نشرتها الورشة على صفحتها في خرائط جوجل.",credit:"تصوير: الورشة، خرائط جوجل",photo:"تصوير",gm:"خرائط جوجل",sep:"، ",bEye:"الحجز",bTitle:"احجز موعد لسيارتك",lName:"الاسم",lCar:"نوع السيارة والموديل والسنة",lService:"الخدمة",lDate:"التاريخ",lTime:"الوقت",lNote:"ما المشكلة في السيارة؟ (اختياري)",lSend:"أرسل عبر واتساب",vEye:"موقعنا",vTitle:"زورونا في الورشة",vAddrL:"العنوان",vAddr:"السمان، الصناعية، الرياض 12871",vHoursL:"ساعات العمل",vDays:"من السبت إلى الخميس",vFri:"الجمعة",vClosed:"مغلق",vPhoneL:"الهاتف وواتساب",vAccL:"سهولة الوصول",vAcc:"مدخل مناسب للكراسي المتحركة",vDir:"احصل على الاتجاهات",fTag:"صيانة القير الأوتوماتيك والميكانيكا، الصناعية، الرياض",fOpen:"من السبت إلى الخميس، من 8 صباحاً حتى 8 مساءً",cur:"ر.س",from:"من",check:"بعد الفحص",errName:"فضلاً اكتب اسمك.",errCar:"فضلاً اكتب نوع السيارة والموديل.",errDate:"فضلاً اختر تاريخاً من اليوم فصاعداً.",errFri:"الورشة مغلقة يوم الجمعة. فضلاً اختر يوماً آخر.",msg:"مرحباً ورشة بصمة الجنادرية، أرغب في حجز موعد لسيارتي",msgCar:"السيارة",msgSvc:"الخدمة",msgOn:"التاريخ",msgAt:"الساعة",msgName:"الاسم",msgNote:"المشكلة",other:"لست متأكداً، أرجو فحص السيارة"}};
+const SVC=[
+ ['P',"Transmission overhaul","توضيب القير","Full strip-down and rebuild of automatic gearboxes that slip, jerk or won't shift.","فك وتوضيب كامل للقير الأوتوماتيك الذي يفصل أو ينتع أو لا يغيّر.",2500],
+ ['R',"Transmission repair","إصلاح القير","Targeted repair of the faulty part, so you don't pay for a full rebuild.","إصلاح الجزء المعطل فقط، حتى لا تدفع ثمن توضيب كامل.",800],
+ ['N',"Transmission maintenance","صيانة القير","Fluid and filter service to keep the gearbox shifting smoothly.","تغيير الزيت والفلتر ليبقى القير ناعماً في التبديل.",350],
+ ['D',"Fault diagnosis & repair","فحص وإصلاح الأعطال","Find the real cause of warning lights, noises and mechanical faults.","تحديد السبب الحقيقي للمبات التحذير والأصوات والأعطال الميكانيكية.",150],
+ ['2',"Clutch replacement","تغيير الكلتش","New clutch kit fitted for a firm, smooth pedal again.","تركيب طقم كلتش جديد لدواسة ثابتة وناعمة من جديد.",900],
+ ['3',"Transmission replacement","تبديل القير","When a gearbox can't be saved, we fit a replacement unit.","عندما لا يمكن إصلاح القير، نركّب قيراً بديلاً.",null]];
+const TOPICS=[["Fault repair","إصلاح الأعطال",9],["Transmission overhaul","توضيب القير",8],["Transmission maintenance","صيانة القير",8],["Classy service","خدمة راقية",5],["Transmission repair","إصلاح القير",4],["Precision in work","الدقة في العمل",3],["Engineer Jubran","المهندس جبران",3],["Clutch replacement","تغيير الكلتش",2],["Transmission replacement","تبديل القير",2]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+/* Google photo links sometimes refuse one size and accept another, so try several in turn */
+const SIZES=['=w1200-k-no','=s1200','=w1000-k-no','=w1200-h900-k-no','=s800','=s600','=w400-h300-k-no'];
+function photo(img,id,i=0){img.onerror=()=>{if(i+1<SIZES.length)photo(img,id,i+1)};img.src=G+id+SIZES[i]}
+{const pre=new Image();pre.onload=()=>{$('heroBg').style.backgroundImage=`url("${pre.src}")`};photo(pre,PH.hero)}
+let L='en';
+function render(){
+  const t=T[L],ar=L==='ar';
+  document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(t[k])el.textContent=t[k]});
+  document.title=t.name;
+  $('lang').textContent=ar?'English':'العربية';
+  $('car').placeholder=ar?'تويوتا كامري 2018':'Toyota Camry 2018';
+  $('svc').innerHTML=SVC.map(s=>`<article class="s"><span class="tag">${esc(s[0])}</span><h3>${esc(ar?s[2]:s[1])}</h3><p>${esc(ar?s[4]:s[3])}</p><div class="pr">${s[5]?`<span>${esc(t.from)}</span> ${s[5].toLocaleString('en')} ${esc(t.cur)}`:`<span>${esc(t.check)}</span>`}</div></article>`).join('');
+  const max=Math.max(...TOPICS.map(x=>x[2]));
+  $('bars').innerHTML=TOPICS.map((x,i)=>`<span class="lab">${esc(ar?x[1]:x[0])}</span><span class="track"><span class="fill${i?'':' top'}" style="width:${x[2]/max*100}%"></span></span><span class="n">${x[2]}</span>`).join('');
+  $('gal').innerHTML=GAL.map(g=>`<figure class="${g[1]}"><img loading="lazy" data-id="${g[0]}" alt="${esc(ar?g[3]:g[2])}"><figcaption>${esc(ar?g[3]:g[2])}<small>${g[4]?`${esc(t.photo)}: <bdi>${esc(g[4])}</bdi>${t.sep}${esc(t.gm)}`:esc(t.credit)}</small></figcaption></figure>`).join('');
+  document.querySelectorAll('#gal img').forEach(im=>photo(im,PH[im.dataset.id]));
+  const sv=$('sv'),keep=sv.selectedIndex;
+  sv.innerHTML=SVC.map(s=>`<option>${esc(ar?s[2]:s[1])}</option>`).join('')+`<option>${esc(t.other)}</option>`;
+  if(keep>=0)sv.selectedIndex=keep;
+  const tm=$('tm'),kt=tm.selectedIndex,hrs=[];
+  for(let h=8;h<=19;h++)for(const m of['00','30']){const h12=h>12?h-12:h,pm=h>=12;hrs.push(`${h12}:${m} ${ar?(pm?'م':'ص'):(pm?'PM':'AM')}`)}
+  tm.innerHTML=hrs.map(x=>`<option>${x}</option>`).join('');if(kt>=0)tm.selectedIndex=kt;
+}
+/* gear selector: cycles P R N D */
+const sh=$('shifter'),knob=$('knob'),gs=[...sh.querySelectorAll('.g')];let gi=0;
+function gear(){const g=gs[gi],row=getComputedStyle(sh).flexDirection==='row';
+  gs.forEach(x=>x.classList.toggle('on',x===g));
+  if(row){knob.style.left=g.offsetLeft+'px';knob.style.top=''}else{knob.style.top=g.offsetTop+'px';knob.style.left=''}}
+gear();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{gi=(gi+1)%gs.length;gear()},1600);
+addEventListener('resize',gear);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const isFri=v=>new Date(v+'T12:00').getDay()===5;
+const dt=$('dt');dt.min=today();{const d=new Date();if(d.getDay()===5)d.setDate(d.getDate()+1);dt.value=iso(d)}
+$('lang').onclick=()=>{L=L==='en'?'ar':'en';render();link()};
+const send=$('send'),f=$('f');
+function link(){const t=T[L],v=id=>$(id).value.trim(),note=v('nt');
+  const msg=`${t.msg}\n${t.msgCar}: ${v('car')}\n${t.msgSvc}: ${$('sv').value}\n${t.msgOn}: ${dt.value} ${t.msgAt} ${$('tm').value}\n${t.msgName}: ${v('nm')}${note?`\n${t.msgNote}: ${note}`:''}`;
+  send.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+f.addEventListener('input',link);f.addEventListener('change',link);
+f.onsubmit=e=>e.preventDefault();
+send.onclick=e=>{const t=T[L],err=$('err');link();
+  const stop=m=>{e.preventDefault();err.textContent=m};
+  if(!$('nm').value.trim())return stop(t.errName);
+  if(!$('car').value.trim())return stop(t.errCar);
+  if(!dt.value||dt.value<today())return stop(t.errDate);
+  if(isFri(dt.value))return stop(t.errFri);
+  err.textContent=''};
+render();link();
+}
+</script>
+</body>
+</html>
