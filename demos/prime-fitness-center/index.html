@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برايم فتنس سنتر</title>
+<meta name="claude:search" content="Demo website for Prime Fitness Center, a gym in the Al Murabba district of Riyadh, in Arabic (default) and English. Shows the gym floor, cardio and weights from Google Maps photos, membership plans, what reviewers mention most (trainers, atmosphere, coach Abu Bakr), and a WhatsApp form to ask about joining. Near-black with hot orange and sunny yellow and a heartbeat line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Changa:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE loud, upbeat, encouraging: a neighbourhood gym with coaches who push you
+   IDEA the gym's own bright walls (orange, yellow, red) and a heartbeat line
+   PICTURE a pulse line racing across a near-black hero over the gym floor photo
+   COLOUR near-black #111 leads, hot orange #ff5a1f action, sunny yellow #ffd23f accent
+   TYPE Anton + Inter (Latin); Changa (Arabic)
+   LAYOUT laptop: big title left, stacked photos right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fafaf7,#0b0b0b);--ink:light-dark(#111111,#f2f2ee);--soft:light-dark(#5d5d58,#a8a8a2);--panel:light-dark(#f0efe9,#161616);--card:light-dark(#ffffff,#141414);--line:light-dark(#e2e0d8,#2a2a2a);--blk:#111111;--org:#ff5a1f;--yel:#ffd23f;--wa:#128c4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Changa,system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.01em;text-transform:uppercase;margin:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:Changa,sans-serif;font-weight:800;text-transform:none;line-height:1.25}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--yel);color:#111;font-size:13.5px;font-weight:600;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px;font-family:Anton,sans-serif;font-size:23px;letter-spacing:.03em}
+html[lang=ar] .logo{font-family:Changa,sans-serif;font-weight:800;font-size:20px}
+.logo svg{width:36px;height:36px;flex:none}
+nav .links a{color:#cfcfca;text-decoration:none;font-weight:600;margin-inline-start:22px}
+nav .links a:hover{color:var(--yel)}
+.lang{background:transparent;color:#fff;border:1.5px solid #444;border-radius:6px;font:700 14px Changa,Inter,sans-serif;padding:7px 14px;cursor:pointer;min-height:40px}
+.lang:hover{border-color:var(--yel)}
+.hero{background:var(--blk);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5vw;align-items:center}
+.pulse{position:absolute;inset-inline:0;top:46%;height:120px;width:100%;color:var(--org);opacity:.9;pointer-events:none}
+.pulse path{stroke-dasharray:2200;stroke-dashoffset:2200;animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{0%{stroke-dashoffset:2200}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-2200}}
+@media(prefers-reduced-motion:reduce){.pulse path{animation:none;stroke-dashoffset:0}}
+.tag{display:inline-block;background:var(--org);color:#111;font-weight:700;font-size:14px;padding:5px 12px;border-radius:4px;margin:0 0 18px;letter-spacing:.06em;text-transform:uppercase}
+html[lang=ar] .tag{letter-spacing:0;font-size:15px}
+.hero h1{font-size:clamp(56px,8vw,118px)}
+.hero h1 span{display:block;color:var(--yel)}
+html[lang=ar] .hero h1{font-size:clamp(46px,6.4vw,88px)}
+.lead{font-size:19px;max-width:30em;margin:20px 0 0;color:#d1d1cc}
+.facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin:30px 0}
+.facts b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.facts span{font-size:14px;color:#a6a6a0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:6px;padding:13px 24px;font-weight:700;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;min-height:50px;font-family:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.org{background:var(--org);color:#111}
+.btn.org:hover{background:#ff7a45}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #555}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--yel)}
+.btn.blk{background:var(--blk);color:#fff}
+:root[data-theme=dark] .btn.blk{background:var(--yel);color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.blk{background:var(--yel);color:#111}}
+.btn:focus-visible,.lang:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.stack{position:relative;height:clamp(380px,40vw,520px)}
+.stack figure{position:absolute;margin:0;border-radius:10px;overflow:hidden;background:#222;box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack .a{inset-inline-end:0;top:0;width:82%;height:64%;border:3px solid var(--yel)}
+.stack .b{inset-inline-start:0;bottom:0;width:62%;height:50%;border:3px solid var(--org)}
+.stack figcaption{position:absolute;inset-inline-start:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:4px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(40px,5.4vw,68px)}
+html[lang=ar] .sec-head h2{font-size:clamp(32px,4.2vw,50px)}
+.sec-head p{margin:0;color:var(--soft);max-width:34em}
+.eyebrow{color:var(--org);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;border-top:5px solid var(--org)}
+.f:nth-child(2n){border-top-color:var(--yel)}
+.f svg{width:34px;height:34px;color:var(--org);margin-bottom:10px}
+.f h3{font-size:26px;margin-bottom:6px}
+html[lang=ar] .f h3{font-size:21px}
+.f p{margin:0;color:var(--soft);font-size:15.5px}
+.panel{background:var(--panel)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.hot{background:var(--blk);color:#fff;border-color:var(--blk)}
+.plan .badge{position:absolute;top:-12px;inset-inline-start:18px;background:var(--yel);color:#111;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:4px}
+.plan h3{font-size:24px}
+html[lang=ar] .plan h3{font-size:20px}
+.plan .price{font-family:Anton,sans-serif;font-size:46px;line-height:1;margin:8px 0 0}
+.plan .price small{font-family:Inter,Changa,sans-serif;font-size:14px;color:var(--soft);font-weight:500}
+.plan.hot .price small{color:#bbb}
+.plan p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.plan.hot p{color:#c8c8c2}
+.note{font-size:14px;color:var(--soft);margin:22px 0 0}
+.rv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5vw;align-items:start}
+.big{font-family:Anton,sans-serif;font-size:clamp(100px,12vw,160px);line-height:.9}
+.stars{color:var(--org);font-size:26px;letter-spacing:3px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 2ch;gap:13px 16px;align-items:center}
+.bars .lab{font-weight:600}
+.bars .track{height:18px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:3px;overflow:hidden}
+.bars .fill{height:100%;background:var(--ink);border-radius:3px;display:block}
+.bars .fill.top{background:var(--org)}
+.bars .n{font-variant-numeric:tabular-nums;font-weight:700;text-align:end}
+.src{font-size:14px;color:var(--soft);margin-top:18px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:10px}
+.gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:var(--line)}
+.gal figure.w{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:14px;font-weight:600}
+.gal figcaption small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+.bv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:stretch}
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,Changa,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:50px}
+html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:Changa,sans-serif}
+textarea{min-height:90px;resize:vertical}
+form .btn{background:var(--wa);color:#fff;justify-content:center}
+form .btn:hover{background:#0f7a40}
+.err{color:#d02e2e;font-size:14.5px;min-height:1.2em;margin:0}
+.visit{display:flex;flex-direction:column;gap:18px}
+.visit dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin:0}
+.visit dt{font-weight:700}
+.visit dd{margin:0;color:var(--soft)}
+.visit dd a{color:var(--ink)}
+.map{flex:1;min-height:260px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.visit .btn{align-self:start}
+footer{background:var(--blk);color:#cfcfca;border-top:5px solid var(--org)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer h3{font-size:30px;color:#fff}
+footer p{margin:4px 0;font-size:15px}
+footer a{color:#fff}
+.ltr{direction:ltr;unicode-bidi:embed;white-space:nowrap}
+@media(max-width:1000px){.feat,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{height:340px}.rv,.bv{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.pulse{top:30%}}
+@media(max-width:600px){.pulse{display:none}.feat,.plans{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 100%;justify-content:center}.gal{grid-auto-rows:160px;gap:8px}.bars{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2ch;gap:12px 10px}.visit dl{grid-template-columns:minmax(0,1fr);gap:2px}.visit dd{margin-bottom:10px}.facts b{font-size:34px}.stack{height:280px}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">Demo website prepared for Prime Fitness Center. Prices shown are samples until the gym confirms them.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#ff5a1f"/><path d="M5 21h7l3-8 5 15 4-11 2 4h9" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="name">Prime Fitness</span></a>
+  <div class="links"><a href="#why" data-t="nWhy">Why us</a><a href="#plans" data-t="nPlans">Memberships</a><a href="#reviews" data-t="nRv">Reviews</a><a href="#join" data-t="nJoin">Join</a></div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+</div></nav>
+
+<header class="hero band" id="top">
+  <svg class="pulse" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H330l24-46 34 92 30-70 22 24H640l24-50 34 100 30-74 22 24H1200" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" opacity=".55"/></svg>
+  <div class="wrap">
+    <div>
+      <p class="tag" data-t="tag">Gym in Al Murabba, Riyadh</p>
+      <h1><span data-t="h1a" style="color:#fff">Train hard.</span><span data-t="h1b">Get stronger.</span></h1>
+      <p class="lead" data-t="lead">Cardio, free weights and machines, with trainers who keep you motivated. For beginners and advanced lifters alike.</p>
+      <div class="facts">
+        <div><b>4.4&#9733;</b><span data-t="fRating">Google rating</span></div>
+        <div><b>55</b><span data-t="fReviews">Google reviews</span></div>
+        <div><b data-t="fTrainV">#1</b><span data-t="fTrain">Most-mentioned: the trainers</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn org" href="#join"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.5-.7c-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="ctaJoin">Join on WhatsApp</span></a>
+        <a class="btn ghost" href="tel:+966555123560"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="ltr">055 512 3560</span></a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <figure class="a"><img data-id="floor" alt=""><figcaption data-t="credGym">Photo: PRIME RIYADH, Google Maps</figcaption></figure>
+      <figure class="b"><img data-id="dumb" alt=""><figcaption data-t="credRahul">Photo: Rahul Rajendran, Google Maps</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="why"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="wEye">Why Prime</p><h2 data-t="wTitle">Everything you need to train</h2></div><p data-t="wSub">What members mention most in their Google reviews: the trainers, the atmosphere and the cardio.</p></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band panel" id="plans"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="pEye">Memberships</p><h2 data-t="pTitle">Pick your plan</h2></div><p data-t="pSub">Longer plans cost less per month. Personal training can be added to any plan.</p></div>
+  <div class="plans" id="plansGrid"></div>
+  <p class="note" data-t="pNote">Sample prices in Saudi riyals for this demo. Ask on WhatsApp for the gym's prices and current offers.</p>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap rv">
+  <div>
+    <p class="eyebrow" data-t="rvEye">What members say</p>
+    <h2 style="font-size:clamp(34px,4.4vw,56px)" data-t="rvTitle">Great trainers, great atmosphere</h2>
+    <div style="display:flex;align-items:end;gap:18px;margin-top:22px"><span class="big">4.4</span><div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div data-t="rvCount">from 55 reviews on Google Maps</div></div></div>
+  </div>
+  <div>
+    <div class="bars" id="bars"></div>
+    <p class="src" data-t="rvSrc">Number of Google reviews that mention each topic, counted by Google Maps in December 2026.</p>
+  </div>
+</div></section>
+
+<section class="band panel" id="gym"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="gEye">The gym</p><h2 data-t="gTitle">Take a look inside</h2></div><p data-t="gSub">Real photos from the gym's Google Maps listing.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="join"><div class="wrap bv">
+  <div>
+    <div class="sec-head" style="margin-bottom:24px"><div><p class="eyebrow" data-t="jEye">Join</p><h2 data-t="jTitle">Start this week</h2></div></div>
+    <form id="f" novalidate>
+      <div><label for="nm" data-t="lName">Your name</label><input id="nm" autocomplete="name"></div>
+      <div><label for="gl" data-t="lGoal">Your goal</label><select id="gl"></select></div>
+      <div><label for="pl" data-t="lPlan">Plan</label><select id="pl"></select></div>
+      <div><label for="dt" data-t="lDate">When would you like to visit?</label><input id="dt" type="date"></div>
+      <div class="full"><label for="nt" data-t="lNote">Questions? (optional)</label><textarea id="nt"></textarea></div>
+      <p class="err full" id="err" role="alert"></p>
+      <a class="btn full" id="send" href="https://wa.me/966555123560" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="lSend">Send on WhatsApp</span></a>
+    </form>
+  </div>
+  <div class="visit">
+    <div class="sec-head" style="margin-bottom:0"><div><p class="eyebrow" data-t="vEye">Find us</p><h2 data-t="vTitle">Visit the gym</h2></div></div>
+    <dl>
+      <dt data-t="vAddrL">Location</dt><dd data-t="vAddr">Al Murabba, Riyadh 12613 (Plus code MP45+7G3)</dd>
+      <dt data-t="vHoursL">Hours</dt><dd data-t="vHours">Message us on WhatsApp for opening hours</dd>
+      <dt data-t="vPhoneL">Phone &amp; WhatsApp</dt><dd><a class="ltr" href="tel:+966555123560">055 512 3560</a></dd>
+    </dl>
+    <div class="map"><iframe title="Map of Prime Fitness Center, Al Murabba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=24.6556435,46.708794&amp;z=16&amp;output=embed"></iframe></div>
+    <a class="btn blk" href="https://www.google.com/maps/search/?api=1&query=Prime+Fitness+Center+Riyadh&query_place_id=ChIJhbOzEgAFLz4R4uELtbyZZ7E" target="_blank" rel="noopener" data-t="vDir">Get directions</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><h3 data-t="name">Prime Fitness</h3><p data-t="fTag">Gym and personal training, Al Murabba, Riyadh</p></div>
+  <div><p><a class="ltr" href="tel:+966555123560">055 512 3560</a></p></div>
+</div></footer>
+
+<script>
+{
+const WA='966555123560';
+const G='https://lh3.googleusercontent.com/gps-cs-s/';
+const PH={
+ floor:'ANWiy9R8pJz4TYsnsbFB7MKDkCYStLGOAK6vbnzRWda0zlEtI_uldj3HTbZkHgyLVjTfdrVXsCOBV6IyHTD9ldvpvpfJAh0On_yefTkN5v-rXdikwvWEv4oCJs-Pd_jTnkDGb-DdWUK8LRtcI6No',
+ tread:'ANWiy9QSguE9W_G1nV2cpupLV7AiryYmtb5AU4wB4-0Ed50shAiUGYwtK2JXvzcd3QtiqD1da1NQZGB9K_RdGy1HeJTRITr0KBzgiDnmDN0xy_PcIOq3nJsxyejg4_0h9wHEY-iwcVflQmasBMLS',
+ dumb:'ANWiy9Q9WxYiQPABYqs-Vnp1YXT2K9FLSiDEQcaIBAva5sYC965nPLWgVEgBb2RvYuuXV775kLqTUCyN98pd1wGy8BD4Eg0XVH-MV4ht_XuVAa_GK8peV-94dgXD3P6z45J_NUEcQjgkomVFSaCp',
+ desk:'ANWiy9SQzAfGhsVpIWbYlj2uaAaCvOCYYn-svLbc3IYorVjlJfFNwa5DvPQaxRc0CbMNrneAmnBEpablBYa6yokBUwChnIUCN3KiRr71o0mxDNbMYuRAC38iZTNgoD6nb-S7Dgi8WG5Ad89N8HEk',
+ machines:'ANWiy9RWQOT8xAMZ7zS1PYk7-DNpur_amRi-zdCWK_67F0ZGiMQDTbEmGMnEJfJArCDpjA0bxNXC3vr0YpVyzApya9Bj3FeBoD0RJrTJiojn-_5KdiUNuRLj38sZxTwm6WsyuSBXvNrseBI88qrW',
+ lounge:'ANWiy9RwtfQQz3Sr2ZwWg7_z0DwX3oVC5DvcoVEbh_1mQ-8A6fvvrzxeroJcqDyEAS6EVeFRHvCCHUg4o4P2qd0e4kOYSTzVsdJULuSykNixQOdzUMSRzvTDJ6Om153kaoGaDS-VJSttph6RKqnk'};
+const GAL=[['tread','w',"Cardio zone","منطقة الكارديو",""],['machines','',"Strength machines","أجهزة القوة",""],['desk','',"Reception","الاستقبال",""],['lounge','w',"Lounge","صالة الاستراحة",""],['floor','w',"The gym floor","صالة التمارين",""]];
+/* Google photo links sometimes refuse one size and accept another, so try several in turn */
+const SIZES=['=w1200-k-no','=s1200','=w1000-k-no','=w1200-h900-k-no','=s800','=s600','=w400-h300-k-no'];
+function photo(img,id,i=0){img.onerror=()=>{if(i+1<SIZES.length)photo(img,id,i+1)};img.src=G+id+SIZES[i]}
+const T={
+en:{demo:"Demo website prepared for Prime Fitness Center. Prices shown are samples until the gym confirms them.",name:"Prime Fitness",nWhy:"Why us",nPlans:"Memberships",nRv:"Reviews",nJoin:"Join",tag:"Gym in Al Murabba, Riyadh",h1a:"Train hard.",h1b:"Get stronger.",lead:"Cardio, free weights and machines, with trainers who keep you motivated. For beginners and advanced lifters alike.",fRating:"Google rating",fReviews:"Google reviews",fTrainV:"#1",fTrain:"Most-mentioned: the trainers",ctaJoin:"Join on WhatsApp",credGym:"Photo: PRIME RIYADH, Google Maps",credRahul:"Photo: Rahul Rajendran, Google Maps",wEye:"Why Prime",wTitle:"Everything you need to train",wSub:"What members mention most in their Google reviews: the trainers, the atmosphere and the cardio.",pEye:"Memberships",pTitle:"Pick your plan",pSub:"Longer plans cost less per month. Personal training can be added to any plan.",pNote:"Sample prices in Saudi riyals for this demo. Ask on WhatsApp for the gym's prices and current offers.",rvEye:"What members say",rvTitle:"Great trainers, great atmosphere",rvCount:"from 55 reviews on Google Maps",rvSrc:"Number of Google reviews that mention each topic, counted by Google Maps in December 2026.",gEye:"The gym",gTitle:"Take a look inside",gSub:"Real photos from the gym's Google Maps listing.",credit:"Photo: PRIME RIYADH, Google Maps",jEye:"Join",jTitle:"Start this week",lName:"Your name",lGoal:"Your goal",lPlan:"Plan",lDate:"When would you like to visit?",lNote:"Questions? (optional)",lSend:"Send on WhatsApp",vEye:"Find us",vTitle:"Visit the gym",vAddrL:"Location",vAddr:"Al Murabba, Riyadh 12613 (Plus code MP45+7G3)",vHoursL:"Hours",vHours:"Message us on WhatsApp for opening hours",vPhoneL:"Phone & WhatsApp",vDir:"Get directions",fTag:"Gym and personal training, Al Murabba, Riyadh",cur:"SAR",mo:"/ month",best:"Best value",goals:["Lose weight","Build muscle","Get fit and healthy","Personal training"],errName:"Please write your name.",errDate:"Please choose a date from today onwards.",msg:"Hello Prime Fitness, I would like to join",msgGoal:"Goal",msgPlan:"Plan",msgVisit:"Visit",msgName:"Name",msgNote:"Question"},
+ar:{demo:"موقع تجريبي مُعدّ لنادي برايم فتنس. الأسعار المعروضة أمثلة حتى يؤكدها النادي.",name:"برايم فتنس",nWhy:"لماذا نحن",nPlans:"الاشتراكات",nRv:"آراء الأعضاء",nJoin:"اشترك",tag:"نادي رياضي في حي المربع، الرياض",h1a:"تمرّن بقوة.",h1b:"وكن أقوى.",lead:"كارديو، أوزان حرة وأجهزة، مع مدربين يحافظون على حماسك. للمبتدئين والمتقدمين على حد سواء.",fRating:"تقييم جوجل",fReviews:"مراجعة على جوجل",fTrainV:"الأول",fTrain:"الأكثر ذكراً: المدربون",ctaJoin:"اشترك عبر واتساب",credGym:"تصوير: PRIME RIYADH، خرائط جوجل",credRahul:"تصوير: Rahul Rajendran، خرائط جوجل",wEye:"لماذا برايم",wTitle:"كل ما تحتاجه للتمرين",wSub:"أكثر ما يذكره الأعضاء في مراجعات جوجل: المدربون، الأجواء، والكارديو.",pEye:"الاشتراكات",pTitle:"اختر اشتراكك",pSub:"كلما طالت مدة الاشتراك، قلّ السعر الشهري. يمكن إضافة التدريب الشخصي لأي اشتراك.",pNote:"أسعار تقريبية بالريال السعودي لهذا الموقع التجريبي. اسأل عبر واتساب عن أسعار النادي والعروض الحالية.",rvEye:"آراء الأعضاء",rvTitle:"مدربون رائعون وأجواء رائعة",rvCount:"من 55 مراجعة على خرائط جوجل",rvSrc:"عدد مراجعات جوجل التي تذكر كل موضوع، حسب خرائط جوجل في ديسمبر 2026.",gEye:"النادي",gTitle:"ألقِ نظرة من الداخل",gSub:"صور حقيقية من صفحة النادي على خرائط جوجل.",credit:"تصوير: PRIME RIYADH، خرائط جوجل",jEye:"اشترك",jTitle:"ابدأ هذا الأسبوع",lName:"الاسم",lGoal:"هدفك",lPlan:"الاشتراك",lDate:"متى تحب أن تزورنا؟",lNote:"أسئلة؟ (اختياري)",lSend:"أرسل عبر واتساب",vEye:"موقعنا",vTitle:"زورونا في النادي",vAddrL:"الموقع",vAddr:"حي المربع، الرياض 12613 (الرمز MP45+7G3)",vHoursL:"ساعات العمل",vHours:"راسلنا عبر واتساب لمعرفة ساعات العمل",vPhoneL:"الهاتف وواتساب",vDir:"احصل على الاتجاهات",fTag:"نادي رياضي وتدريب شخصي، حي المربع، الرياض",cur:"ر.س",mo:"/ شهرياً",best:"الأوفر",goals:["إنقاص الوزن","بناء العضلات","اللياقة والصحة","تدريب شخصي"],errName:"فضلاً اكتب اسمك.",errDate:"فضلاً اختر تاريخاً من اليوم فصاعداً.",msg:"مرحباً برايم فتنس، أرغب في الاشتراك",msgGoal:"الهدف",msgPlan:"الاشتراك",msgVisit:"الزيارة",msgName:"الاسم",msgNote:"سؤال"}};
+const IC={
+ coach:'<circle cx="12" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 21v-3a7 7 0 0 1 14 0v3M9 13l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ cardio:'<path d="M3 12h4l2-5 4 10 2-5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ weights:'<path d="M2 12h20M6 7v10M3 9v6M18 7v10M21 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ vibe:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'};
+const FEAT=[
+ ['coach',"Trainers who push you","مدربون يدفعونك للأمام","Members mention the trainers more than anything else, coach Abu Bakr by name.","يذكر الأعضاء المدربين أكثر من أي شيء آخر، والمدرب أبو بكر بالاسم."],
+ ['cardio',"Cardio zone","منطقة الكارديو","Rows of treadmills and bikes for warm-ups, fat burning and stamina.","صفوف من أجهزة المشي والدراجات للإحماء وحرق الدهون والتحمل."],
+ ['weights',"Weights & machines","أوزان وأجهزة","Free weights, racks and strength machines for every level.","أوزان حرة وحوامل وأجهزة قوة لكل المستويات."],
+ ['vibe',"A motivating atmosphere","أجواء محفّزة","Bright, energetic space that reviewers say keeps them coming back.","مساحة مشرقة ونشيطة يقول المراجعون إنها تجعلهم يعودون."]];
+const PLANS=[
+ ["1 month","شهر واحد",250,"Try it with no long commitment.","جرّب دون التزام طويل."],
+ ["3 months","3 أشهر",220,"Enough time to see real progress.","وقت كافٍ لترى تقدماً حقيقياً."],
+ ["6 months","6 أشهر",190,"Build a habit that lasts.","ابنِ عادة تدوم."],
+ ["12 months","12 شهراً",160,"Lowest monthly price.","أقل سعر شهري."]];
+const TOPICS=[["Trainer","المدرب",8],["Atmosphere","الأجواء",6],["Coach Abu Bakr","المدرب أبو بكر",4],["Cardio","الكارديو",4],["Guidance","التوجيه",3],["Coaching","التدريب",2],["Motivation","التحفيز",2],["Reaching goals","تحقيق الأهداف",2],["Health","الصحة",2]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.stack img').forEach(im=>photo(im,PH[im.dataset.id]));
+let L='ar';
+function render(){
+  const t=T[L],ar=L==='ar';
+  document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(typeof t[k]==='string')el.textContent=t[k]});
+  document.title=ar?'برايم فتنس سنتر':'Prime Fitness Center';
+  $('lang').textContent=ar?'English':'العربية';
+  $('feat').innerHTML=FEAT.map(x=>`<article class="f"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[0]]}</svg><h3>${esc(ar?x[2]:x[1])}</h3><p>${esc(ar?x[4]:x[3])}</p></article>`).join('');
+  $('plansGrid').innerHTML=PLANS.map((p,i)=>`<article class="plan${i===3?' hot':''}">${i===3?`<span class="badge">${esc(t.best)}</span>`:''}<h3>${esc(ar?p[1]:p[0])}</h3><div class="price"><span class="ltr">${p[2]}</span> <small>${esc(t.cur)} ${esc(t.mo)}</small></div><p>${esc(ar?p[4]:p[3])}</p></article>`).join('');
+  const max=Math.max(...TOPICS.map(x=>x[2]));
+  $('bars').innerHTML=TOPICS.map((x,i)=>`<span class="lab">${esc(ar?x[1]:x[0])}</span><span class="track"><span class="fill${i?'':' top'}" style="width:${x[2]/max*100}%"></span></span><span class="n">${x[2]}</span>`).join('');
+  $('gal').innerHTML=GAL.map(g=>`<figure class="${g[1]}"><img loading="lazy" data-id="${g[0]}" alt="${esc(ar?g[3]:g[2])}"><figcaption>${esc(ar?g[3]:g[2])}<small>${esc(t.credit)}</small></figcaption></figure>`).join('');
+  document.querySelectorAll('#gal img').forEach(im=>photo(im,PH[im.dataset.id]));
+  const gl=$('gl'),kg=gl.selectedIndex;gl.innerHTML=t.goals.map(x=>`<option>${esc(x)}</option>`).join('');if(kg>=0)gl.selectedIndex=kg;
+  const pl=$('pl'),kp=pl.selectedIndex;pl.innerHTML=PLANS.map(p=>`<option>${esc(ar?p[1]:p[0])}</option>`).join('');if(kp>=0)pl.selectedIndex=kp;
+}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const dt=$('dt');dt.min=today();dt.value=today();
+$('lang').onclick=()=>{L=L==='en'?'ar':'en';render();link()};
+const send=$('send'),f=$('f');
+function link(){const t=T[L],nm=$('nm').value.trim(),note=$('nt').value.trim();
+  const msg=`${t.msg}\n${t.msgGoal}: ${$('gl').value}\n${t.msgPlan}: ${$('pl').value}\n${t.msgVisit}: ${dt.value}\n${t.msgName}: ${nm}${note?`\n${t.msgNote}: ${note}`:''}`;
+  send.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+f.addEventListener('input',link);f.addEventListener('change',link);
+f.onsubmit=e=>e.preventDefault();
+send.onclick=e=>{const t=T[L],err=$('err');link();
+  if(!$('nm').value.trim()){e.preventDefault();err.textContent=t.errName;return}
+  if(!dt.value||dt.value<today()){e.preventDefault();err.textContent=t.errDate;return}
+  err.textContent=''};
+render();link();
+}
+</script>
+</body>
+</html>

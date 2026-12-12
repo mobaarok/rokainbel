@@ -17,7 +17,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 ## Finding leads
 
 - The lead list is `private/riyadh-leads-no-website.csv`. It lists businesses and their phone numbers. It is committed, so it is public on GitHub and on rokainbel.tech.
-- Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link, Status (empty until contacted; "Done: ..." once messaged).
+- Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link, Status (empty until contacted; "Done: ..." once messaged), Demo (live demo link, if built), Contacted ("No", or "Yes (date)" once messaged).
 - How to check a business: open its Google Maps place page (`https://www.google.com/maps/place/?q=place_id:<ID>&hl=en`). The website link is the element `a[data-item-id="authority"]`. Search result cards don't show it, so each listing has to be opened.
 - Categories that usually have no website: AC technicians, small restaurants, small car rental offices, upholstery shops.
 - **Skip tailors, barbershops, laundries and photo studios.** Don't add them to the lead list and don't build demos for them. Tailors, barbershops and laundries were removed from the list on 2026-12-10, photo studios on 2026-12-12.
@@ -41,6 +41,8 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 
 ## Demos so far
 
+In the lead list (`private/riyadh-leads-no-website.csv`), the **Demo** column holds the live demo link for every business that has one. Fill it in for every new demo.
+
 | Business | Folder | Status |
 |---|---|---|
 | Muskan Beauty Salon, Al Wizarat (ladies' salon, 053 986 8999) | `demos/muskan-beauty-salon/` | Live at https://rokainbel.tech/demos/muskan-beauty-salon/ and as a private artifact at https://claude.ai/artifact/8ZNgRc5vnAHDrCxRR3BB2R; messaged on WhatsApp, they do not need a website (2026-12-10) |
@@ -48,6 +50,7 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 | Dr. Abdullah Sham Dental Clinic, Al Olaya (consultant dentist, 055 448 3895) | `demos/dr-abdullah-sham-dental-clinic/` | Built 2026-12-12, not yet shown to the owner. Pitch in `private/pitches/dr-abdullah-sham-dental-clinic.md`. **If they decline, delete the demo** (folder, README row, homepage card and its `eTitle`/`eDesc`/`e3`/`e4` strings). Google lists the clinic as open 24 hours every day; the page says "as listed on Google Maps", so confirm with the doctor. Uses his own watermarked case photos from the Google Maps listing. A possible Instagram, @abdullahsham2026, is unconfirmed and not linked |
 | Janadriah's Workshop (ورشة بصمة الجنادرية), Al Sina'iyah (automatic gearbox garage, 056 616 6944) | `demos/janadriah-workshop/` | Built 2026-12-12, not yet shown to the owner. Pitch in `private/pitches/janadriah-workshop.md`. **If they decline, delete the demo** (folder, README row, homepage card, the `.shot.j` style and its `jTitle`/`jDesc`/`j3`/`j4` strings). The shop sign shows a second phone number that is cut off in the photo; the demo uses only the Google number |
 | Golden Network Car Rental (الشبكة الذهبية لتأجير السيارات), Ad Dhubbat (car rental, 058 092 0404) | `demos/golden-network-car-rental/` | Built 2026-12-12, not yet shown to the owner. No pitch yet. **If they decline, delete the demo** (folder, README row, homepage card, the `.shot.g` style and its `gnTitle`/`gnDesc`/`gn3` strings). The Google listing is unclaimed, so every photo is from customers (credited). Several recent reviews complain about damage charges at return, so the page avoids claims about honesty |
+| Prime Fitness Center, Al Murabba (gym, 055 512 3560) | `demos/prime-fitness-center/` | Built 2026-12-12, not yet shown to the owner. No pitch yet. **If they decline, delete the demo** (folder, README row, homepage card, the `.shot.f` style and its `pfTitle`/`pfDesc`/`pf3`/`pf4` strings). The Google listing is unclaimed and has no hours or street address, so the page asks visitors to message for hours. Most photos are from the gym's own account, PRIME RIYADH. The Arabic name (برايم فتنس سنتر) is a transliteration, not from the listing |
 
 ## Next leads to build (priority A, no website)
 

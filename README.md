@@ -12,6 +12,7 @@ Website and portfolio of Rokainbel, a web studio in Riyadh: **https://rokainbel.
 | [Dr. Abdullah Sham Dental Clinic](demos/dr-abdullah-sham-dental-clinic/) | [Open live demo](https://rokainbel.tech/demos/dr-abdullah-sham-dental-clinic/) | Consultant dental clinic, Al Olaya | Arabic, English |
 | [Janadriah's Workshop](demos/janadriah-workshop/) | [Open live demo](https://rokainbel.tech/demos/janadriah-workshop/) | Automatic gearbox and mechanical repair garage, Al Sina'iyah | Arabic, English |
 | [Golden Network Car Rental](demos/golden-network-car-rental/) | [Open live demo](https://rokainbel.tech/demos/golden-network-car-rental/) | Car rental office, Ad Dhubbat | Arabic, English |
+| [Prime Fitness Center](demos/prime-fitness-center/) | [Open live demo](https://rokainbel.tech/demos/prime-fitness-center/) | Gym, Al Murabba | Arabic, English |
 
 Everything on `main` is published by GitHub Pages at `https://rokainbel.tech/`. Each page is a single `index.html` with no build step.
 
