@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Network Car Rental</title>
+<meta name="claude:search" content="Demo website for Golden Network Car Rental in the Ad Dhubbat district of Riyadh, in English and Arabic. Shows daily, weekly and monthly rental plans, the office and some of its cars from Google Maps photos, what reviewers mention most (clean cars, polite staff), and a WhatsApp booking form with pick-up and return dates. Deep navy and gold, with fine gold network lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident, tidy, welcoming: an office where the cars are clean and the staff polite
+   IDEA the company's name: a golden network of roads joining across the city
+   PICTURE fine gold lines and nodes threading across a deep navy hero, the lit storefront beside
+   COLOUR deep navy #0e2747 leads, gold #d4a72c accent, white and pale cream support
+   TYPE Sora (Latin); Almarai (Arabic)
+   LAYOUT laptop: title and plans left, storefront right; phone: title, photo, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1526);--ink:light-dark(#0e1d33,#eef2f8);--soft:light-dark(#526077,#a6b2c6);--navy:#0e2747;--gold:#d4a72c;--goldink:light-dark(#9a7615,#e8c25a);--cream:light-dark(#fbf7ec,#13223a);--line:light-dark(#e6e1d2,#24365a);--card:light-dark(#ffffff,#102038);--wa:#128c4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Almarai,system-ui,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-weight:800;letter-spacing:0;line-height:1.35}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--gold);color:#0e2747;font-size:13.5px;font-weight:500;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid rgba(212,167,44,.35)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.logo svg{width:34px;height:34px;flex:none}
+nav .links a{color:#c7d0de;text-decoration:none;font-weight:500;margin-inline-start:22px}
+nav .links a:hover{color:var(--gold)}
+.lang{background:transparent;color:#fff;border:1.5px solid rgba(212,167,44,.6);border-radius:999px;font:700 14px Almarai,Sora,sans-serif;padding:7px 15px;cursor:pointer;min-height:40px}
+.lang:hover{background:rgba(212,167,44,.12)}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero svg.net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"t pic" "b pic";column-gap:5vw;align-items:center}
+.htext{grid-area:t;align-self:end}
+.kicker{color:var(--gold);font-weight:600;font-size:15px;margin:0 0 14px;letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,4.8vw,62px)}
+.hero h1 span{color:var(--gold);display:block}
+.lead{font-size:18.5px;max-width:31em;margin:20px 0 0;color:#c9d3e2}
+.hbottom{grid-area:b;align-self:start}
+.facts{display:grid;grid-template-columns:repeat(3,max-content);gap:12px 34px;margin:28px 0}
+.facts b{display:block;font-size:30px;font-weight:700;line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:#a9b5c8}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-weight:600;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;min-height:50px;font-family:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.gold{background:var(--gold);color:#0e2747}
+.btn.gold:hover{background:#e3b941}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn.navy{background:var(--navy);color:#fff}
+:root[data-theme=dark] .btn.navy{background:var(--gold);color:#0e2747}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.navy{background:var(--gold);color:#0e2747}}
+.btn:focus-visible,.lang:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pic{grid-area:pic;position:relative;padding:14px}
+.pic::before{content:"";position:absolute;inset:0 30px 30px 0;border:1.5px solid var(--gold);border-radius:22px}
+html[dir=rtl] .pic::before{inset:0 0 30px 30px}
+.pic .frame{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.3;margin:16px 0 0 16px;background:#16335c}
+html[dir=rtl] .pic .frame{margin:16px 16px 0 0}
+.pic .frame img{width:100%;height:100%;object-fit:cover}
+.pic .credit{position:absolute;inset-inline-end:10px;bottom:8px;font-size:11.5px;color:#fff;background:rgba(14,39,71,.7);padding:3px 8px;border-radius:6px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(30px,3.8vw,46px)}
+.sec-head p{margin:0;color:var(--soft);max-width:34em}
+.eyebrow{color:var(--goldink);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.plan.best{border:2px solid var(--gold);box-shadow:0 20px 40px -24px rgba(154,118,21,.5)}
+.plan .badge{position:absolute;top:-12px;inset-inline-start:22px;background:var(--gold);color:#0e2747;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:22px}
+.plan .price{font-size:40px;font-weight:700;line-height:1;margin:6px 0 2px}
+.plan .price small{font-size:15px;font-weight:500;color:var(--soft)}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;color:var(--soft);font-size:15px}
+.plan li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px}
+.plan li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}
+.note{font-size:14px;color:var(--soft);margin:22px 0 0}
+.cream{background:var(--cream)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:12px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--line)}
+.gal figure.w{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(8,20,38,.82));color:#fff;font-size:14px;font-weight:600}
+.gal figcaption small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+.rv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5vw;align-items:start}
+.big{font-size:clamp(84px,10vw,124px);font-weight:700;line-height:1;color:var(--ink)}
+.stars{color:var(--gold);font-size:26px;letter-spacing:3px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 2.5ch;gap:13px 16px;align-items:center}
+.bars .lab{font-weight:500}
+.bars .track{height:16px;background:color-mix(in srgb,var(--gold) 16%,transparent);border-radius:999px;overflow:hidden}
+.bars .fill{height:100%;background:var(--navy);border-radius:999px;display:block}
+:root[data-theme=dark] .bars .fill{background:#7f9cc8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bars .fill{background:#7f9cc8}}
+.bars .fill.top{background:var(--gold)}
+.bars .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.src{font-size:14px;color:var(--soft);margin-top:18px}
+.bv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:stretch}
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Sora,Almarai,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:Almarai,sans-serif}
+textarea{min-height:90px;resize:vertical}
+form .btn{background:var(--wa);color:#fff;justify-content:center}
+form .btn:hover{background:#0f7a40}
+.err{color:#c4253f;font-size:14.5px;min-height:1.2em;margin:0}
+.visit{display:flex;flex-direction:column;gap:18px}
+.visit dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin:0}
+.visit dt{font-weight:600}
+.visit dd{margin:0;color:var(--soft)}
+.visit dd a{color:var(--ink)}
+.hours{display:grid;grid-template-columns:max-content max-content;gap:2px 18px}
+.map{flex:1;min-height:260px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.visit .btn{align-self:start}
+footer{background:var(--navy);color:#c7d0de;border-top:2px solid var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer h3{font-size:22px;color:#fff}
+footer p{margin:4px 0;font-size:15px}
+footer a{color:#fff}
+.ltr{direction:ltr;unicode-bidi:embed;white-space:nowrap}
+@media(max-width:1000px){.plans{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "pic" "b"}.htext{align-self:auto}.pic{margin-top:18px}.rv,.bv{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}.facts b{font-size:23px}form{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 100%;justify-content:center}.gal{grid-auto-rows:160px;gap:8px}.bars{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5ch;gap:12px 10px}.visit dl{grid-template-columns:minmax(0,1fr);gap:2px}.visit dd{margin-bottom:10px}.logo{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">Demo website prepared for Golden Network Car Rental. Prices shown are samples until the company confirms them.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#d4a72c"/><g fill="none" stroke="#0e2747" stroke-width="2.2" stroke-linecap="round"><path d="M9 27 L17 15 L24 23 L31 12"/></g><g fill="#0e2747"><circle cx="9" cy="27" r="3"/><circle cx="17" cy="15" r="3"/><circle cx="24" cy="23" r="3"/><circle cx="31" cy="12" r="3"/></g></svg><span data-t="name">Golden Network Car Rental</span></a>
+  <div class="links"><a href="#plans" data-t="nPlans">Plans</a><a href="#cars" data-t="nCars">Office &amp; cars</a><a href="#reviews" data-t="nRv">Reviews</a><a href="#book" data-t="nBook">Book &amp; visit</a></div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+</div></nav>
+
+<header class="hero band" id="top">
+  <svg class="net" id="net" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="htext">
+      <p class="kicker" data-t="kicker">Car rental in Ad Dhubbat, Riyadh</p>
+      <h1><span data-t="h1a" style="color:#fff">Clean, new cars.</span><span data-t="h1b">Polite, classy service.</span></h1>
+      <p class="lead" data-t="lead">Rent by the day, week or month from our office in Ad Dhubbat. Customers mention most our classy service, clean cars and polite staff.</p>
+    </div>
+    <div class="pic">
+      <div class="frame"><img id="heroImg" alt="Golden Network Car Rental's office at night" fetchpriority="high"><span class="credit" data-t="heroCredit">Photo: Rajesh C, Google Maps</span></div>
+    </div>
+    <div class="hbottom">
+      <div class="facts">
+        <div><b>4.8&#9733;</b><span data-t="fRating">Google rating</span></div>
+        <div><b>546</b><span data-t="fReviews">Google reviews</span></div>
+        <div><b class="ltr" data-t="fHoursV">Until 11 PM</b><span data-t="fHours">Saturday to Thursday</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn gold" href="#book"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.5-.7c-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="ctaBook">Reserve a car</span></a>
+        <a class="btn ghost" href="tel:+966580920404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="ltr">058 092 0404</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="plans"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="pEye">Rental plans</p><h2 data-t="pTitle">Rent for a day, a week or a month</h2></div><p data-t="pSub">The longer you keep the car, the less you pay per day.</p></div>
+  <div class="plans" id="plansGrid"></div>
+  <p class="note" data-t="pNote">Sample prices in Saudi riyals for an economy sedan, for this demo. Ask on WhatsApp for today's prices, cars and the documents you need.</p>
+</div></section>
+
+<section class="band cream" id="cars"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-t="cEye">Office &amp; cars</p><h2 data-t="cTitle">A tidy office and well-kept cars</h2></div><p data-t="cSub">Real photos from the company's Google Maps listing, credited to the people who took them.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap rv">
+  <div>
+    <p class="eyebrow" data-t="rvEye">What customers say</p>
+    <h2 style="font-size:clamp(30px,3.6vw,44px)" data-t="rvTitle">Classy service and clean cars, again and again</h2>
+    <div style="display:flex;align-items:end;gap:18px;margin-top:22px"><span class="big">4.8</span><div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div data-t="rvCount">from 546 reviews on Google Maps</div></div></div>
+  </div>
+  <div>
+    <div class="bars" id="bars"></div>
+    <p class="src" data-t="rvSrc">Number of Google reviews that mention each topic, counted by Google Maps in December 2026.</p>
+  </div>
+</div></section>
+
+<section class="band cream" id="book"><div class="wrap bv">
+  <div>
+    <div class="sec-head" style="margin-bottom:24px"><div><p class="eyebrow" data-t="bEye">Reservations</p><h2 data-t="bTitle">Reserve your car</h2></div></div>
+    <form id="f" novalidate>
+      <div><label for="nm" data-t="lName">Your name</label><input id="nm" autocomplete="name"></div>
+      <div><label for="ct" data-t="lCar">Car type</label><select id="ct"></select></div>
+      <div><label for="d1" data-t="lFrom">Pick-up date</label><input id="d1" type="date"></div>
+      <div><label for="d2" data-t="lTo">Return date</label><input id="d2" type="date"></div>
+      <div class="full"><label for="tm" data-t="lTime">Pick-up time</label><select id="tm"></select></div>
+      <div class="full"><label for="nt" data-t="lNote">Anything else? (optional)</label><textarea id="nt"></textarea></div>
+      <p class="err full" id="err" role="alert"></p>
+      <a class="btn full" id="send" href="https://wa.me/966580920404" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="lSend">Send request on WhatsApp</span></a>
+    </form>
+  </div>
+  <div class="visit">
+    <div class="sec-head" style="margin-bottom:0"><div><p class="eyebrow" data-t="vEye">Find us</p><h2 data-t="vTitle">Visit the office</h2></div></div>
+    <dl>
+      <dt data-t="vAddrL">Address</dt><dd data-t="vAddr">6251 Mahad Al Idarah St, Ad Dhubbat, Riyadh 12627</dd>
+      <dt data-t="vHoursL">Hours</dt><dd><div class="hours"><span data-t="vDays">Saturday to Thursday</span><span class="ltr" data-t="vDaysH">9:30 AM – 11 PM</span><span data-t="vFri">Friday</span><span class="ltr" data-t="vFriH">4 – 9 PM</span></div></dd>
+      <dt data-t="vPhoneL">Phone &amp; WhatsApp</dt><dd><a class="ltr" href="tel:+966580920404">058 092 0404</a></dd>
+      <dt data-t="vAccL">Access</dt><dd data-t="vAcc">Wheelchair-accessible entrance</dd>
+    </dl>
+    <div class="map"><iframe title="Map of Golden Network Car Rental, Ad Dhubbat" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=24.6667262,46.7266444&amp;z=16&amp;output=embed"></iframe></div>
+    <a class="btn navy" href="https://www.google.com/maps/search/?api=1&query=Golden+Network+Car+Rental+Riyadh&query_place_id=ChIJrRAL2i0FLz4RQTHMpUcgPr8" target="_blank" rel="noopener" data-t="vDir">Get directions</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><h3 data-t="name">Golden Network Car Rental</h3><p data-t="fTag">Daily, weekly and monthly car rental, Ad Dhubbat, Riyadh</p></div>
+  <div><p><a class="ltr" href="tel:+966580920404">058 092 0404</a></p><p data-t="fOpen">Saturday to Thursday 9:30 AM – 11 PM, Friday 4 – 9 PM</p></div>
+</div></footer>
+
+<script>
+{
+const WA='966580920404';
+const G='https://lh3.googleusercontent.com/gps-cs-s/';
+const PH={
+ night:'ANWiy9QEEoC_jZ0eNtogiaRYNiQEbaV7WZq33jk-Gp_PxBJf8KUfps_HakEsBm9_JewXbd_Bp5EicGI6thvc9JwLwN98z1rX7X3qY3m_HzMhgo_8c_Ot6cX4urhwstgUtUTw_3thppk0ZQhQEsyH',
+ front:'ANWiy9RP4AiFAVe3I8LmCgXqLrDmHanAgHhcIuya6trTb7ibwFxYfmhRItzJRX3AWFVugitGrlGImsx9tRLABv-ajuM6DXk3Gghr5rXyQRBNKrnubMYUil-8p_xIjSq74QacPft2ANXLEw',
+ office:'ANWiy9TyBEjAdrbjm83zqpdwGma0_I5hpyk8HxiYHSk3-3RMGtWgKt6SlYxqO3vsQe5r_idx_gsOrEiIJbiDuHL2oyIrfJ_IvLNGHUDLT95KPYwKA_psOaqhdicOzy78WUmmKuYmb5ehfTc_K7k',
+ wait:'ANWiy9SfGfrguxELiUDS3Cb6Da5gBSaEktMVx891pi78BcaT-JjskNQlP0I3DzIiHPVkda2U52kRxoAgOfM0XUp-fhtVy3nKayaPooNaWN3pe1HWsTBp6LH20ToEPqcW_D1Olej8NYZ3mqQveDFX',
+ suv:'ANWiy9RI1g1NFioyUhtT16Bm9_sFJrB0DKxQLWMeEZA7T8Jvjc0J5uJfp0jNOVtE8JGiGSz-YyAkCs24vQz5PuZgLz414YJzihiWMj7bQa5SFPwHJxUSgC-U7T0jMbTLddz3qLn6GuiIBg',
+ sedan:'ANWiy9SFtfL6Kmdv28-sNmpMEPFdOKe4SJlP6VYGx25xvA02JD_pxNuA5d23ZfDCenxlFcG43slBmomJHZKc0xwm65q7y7SI08iZ1C-KAi255jvGWdugVMZtIKkPB6pxz9MUY4E2nuuq'};
+const GAL=[['front','w',"The office and cars outside","المكتب والسيارات أمامه","qq"],['office','',"Reception","الاستقبال","Arpan Ravi"],['wait','',"Waiting area","منطقة الانتظار","Arpan Ravi"],['suv','w',"A family SUV","سيارة عائلية","Golden Rental"],['sedan','',"An economy sedan","سيارة اقتصادية","Inès N"],['night','',"Open in the evening","مفتوح مساءً","Rajesh C"]];
+/* Google photo links sometimes refuse one size and accept another, so try several in turn */
+const SIZES=['=w1200-k-no','=s1200','=w1000-k-no','=w1200-h900-k-no','=s800','=s600','=w400-h300-k-no'];
+function photo(img,id,i=0){img.onerror=()=>{if(i+1<SIZES.length)photo(img,id,i+1)};img.src=G+id+SIZES[i]}
+const T={
+en:{demo:"Demo website prepared for Golden Network Car Rental. Prices shown are samples until the company confirms them.",name:"Golden Network Car Rental",nPlans:"Plans",nCars:"Office & cars",nRv:"Reviews",nBook:"Book & visit",kicker:"Car rental in Ad Dhubbat, Riyadh",h1a:"Clean, new cars.",h1b:"Polite, classy service.",lead:"Rent by the day, week or month from our office in Ad Dhubbat. Customers mention most our classy service, clean cars and polite staff.",heroCredit:"Photo: Rajesh C, Google Maps",fRating:"Google rating",fReviews:"Google reviews",fHoursV:"Until 11 PM",fHours:"Saturday to Thursday",ctaBook:"Reserve a car",pEye:"Rental plans",pTitle:"Rent for a day, a week or a month",pSub:"The longer you keep the car, the less you pay per day.",pNote:"Sample prices in Saudi riyals for an economy sedan, for this demo. Ask on WhatsApp for today's prices, cars and the documents you need.",cEye:"Office & cars",cTitle:"A tidy office and well-kept cars",cSub:"Real photos from the company's Google Maps listing, credited to the people who took them.",photo:"Photo",gm:"Google Maps",sep:", ",rvEye:"What customers say",rvTitle:"Classy service and clean cars, again and again",rvCount:"from 546 reviews on Google Maps",rvSrc:"Number of Google reviews that mention each topic, counted by Google Maps in December 2026.",bEye:"Reservations",bTitle:"Reserve your car",lName:"Your name",lCar:"Car type",lFrom:"Pick-up date",lTo:"Return date",lTime:"Pick-up time",lNote:"Anything else? (optional)",lSend:"Send request on WhatsApp",vEye:"Find us",vTitle:"Visit the office",vAddrL:"Address",vAddr:"6251 Mahad Al Idarah St, Ad Dhubbat, Riyadh 12627",vHoursL:"Hours",vDays:"Saturday to Thursday",vDaysH:"9:30 AM – 11 PM",vFri:"Friday",vFriH:"4 – 9 PM",vPhoneL:"Phone & WhatsApp",vAccL:"Access",vAcc:"Wheelchair-accessible entrance",vDir:"Get directions",fTag:"Daily, weekly and monthly car rental, Ad Dhubbat, Riyadh",fOpen:"Saturday to Thursday 9:30 AM – 11 PM, Friday 4 – 9 PM",cur:"SAR",per:{d:"/ day",w:"/ week",m:"/ month"},best:"Best value",cars:["Economy sedan","Family SUV","Not sure, please advise"],errName:"Please write your name.",errDate:"Please choose a pick-up date from today onwards.",errRet:"The return date must be on or after the pick-up date.",errFri:"On Fridays the office opens 4 – 9 PM. Please choose a time in those hours.",msg:"Hello Golden Network, I would like to rent a car",msgCar:"Car",msgFrom:"Pick-up",msgTo:"Return",msgAt:"at",msgName:"Name",msgNote:"Note",days:"days"},
+ar:{demo:"موقع تجريبي مُعدّ لشركة الشبكة الذهبية لتأجير السيارات. الأسعار المعروضة أمثلة حتى تؤكدها الشركة.",name:"الشبكة الذهبية لتأجير السيارات",nPlans:"الباقات",nCars:"المكتب والسيارات",nRv:"آراء العملاء",nBook:"الحجز والموقع",kicker:"تأجير سيارات في حي الضباط، الرياض",h1a:"سيارات نظيفة وجديدة.",h1b:"خدمة راقية وتعامل محترم.",lead:"استأجر باليوم أو الأسبوع أو الشهر من مكتبنا في حي الضباط. أكثر ما يذكره العملاء: الخدمة الراقية، نظافة السيارات، وأخلاق الموظفين.",heroCredit:"تصوير: Rajesh C، خرائط جوجل",fRating:"تقييم جوجل",fReviews:"مراجعة على جوجل",fHoursV:"حتى 11 م",fHours:"من السبت إلى الخميس",ctaBook:"احجز سيارتك",pEye:"باقات التأجير",pTitle:"استأجر ليوم أو أسبوع أو شهر",pSub:"كلما طالت مدة الإيجار، قلّ السعر اليومي.",pNote:"أسعار تقريبية بالريال السعودي لسيارة اقتصادية، لهذا الموقع التجريبي. اسأل عبر واتساب عن أسعار اليوم والسيارات المتاحة والأوراق المطلوبة.",cEye:"المكتب والسيارات",cTitle:"مكتب مرتب وسيارات معتنى بها",cSub:"صور حقيقية من صفحة الشركة على خرائط جوجل، منسوبة لمن التقطها.",photo:"تصوير",gm:"خرائط جوجل",sep:"، ",rvEye:"آراء العملاء",rvTitle:"خدمة راقية وسيارات نظيفة، مرة بعد مرة",rvCount:"من 546 مراجعة على خرائط جوجل",rvSrc:"عدد مراجعات جوجل التي تذكر كل موضوع، حسب خرائط جوجل في ديسمبر 2026.",bEye:"الحجوزات",bTitle:"احجز سيارتك",lName:"الاسم",lCar:"نوع السيارة",lFrom:"تاريخ الاستلام",lTo:"تاريخ الإرجاع",lTime:"وقت الاستلام",lNote:"ملاحظات أخرى (اختياري)",lSend:"أرسل الطلب عبر واتساب",vEye:"موقعنا",vTitle:"زورونا في المكتب",vAddrL:"العنوان",vAddr:"6251 شارع معهد الإدارة، حي الضباط، الرياض 12627",vHoursL:"ساعات العمل",vDays:"من السبت إلى الخميس",vDaysH:"9:30 ص – 11 م",vFri:"الجمعة",vFriH:"4 – 9 م",vPhoneL:"الهاتف وواتساب",vAccL:"سهولة الوصول",vAcc:"مدخل مناسب للكراسي المتحركة",vDir:"احصل على الاتجاهات",fTag:"تأجير سيارات يومي وأسبوعي وشهري، حي الضباط، الرياض",fOpen:"من السبت إلى الخميس 9:30 ص – 11 م، الجمعة 4 – 9 م",cur:"ر.س",per:{d:"/ يوم",w:"/ أسبوع",m:"/ شهر"},best:"الأوفر",cars:["سيارة اقتصادية (سيدان)","سيارة عائلية (SUV)","لست متأكداً، أرجو النصيحة"],errName:"فضلاً اكتب اسمك.",errDate:"فضلاً اختر تاريخ استلام من اليوم فصاعداً.",errRet:"يجب أن يكون تاريخ الإرجاع في يوم الاستلام أو بعده.",errFri:"يوم الجمعة يفتح المكتب من 4 إلى 9 مساءً. فضلاً اختر وقتاً ضمن هذه الساعات.",msg:"مرحباً الشبكة الذهبية، أرغب في استئجار سيارة",msgCar:"السيارة",msgFrom:"الاستلام",msgTo:"الإرجاع",msgAt:"الساعة",msgName:"الاسم",msgNote:"ملاحظة",days:"أيام"}};
+const PLANS=[
+ ['d',"Daily","يومي",120,["Short trips and weekends","Clean, checked car","Pick up from the office"],["للمشاوير القصيرة ونهاية الأسبوع","سيارة نظيفة ومفحوصة","الاستلام من المكتب"]],
+ ['w',"Weekly","أسبوعي",700,["Lower daily price","Good for visits and work trips","Ask on WhatsApp to extend"],["سعر يومي أقل","مناسب للزيارات ورحلات العمل","التمديد عبر واتساب"]],
+ ['m',"Monthly","شهري",2000,["Lowest daily price","Ideal for new arrivals in Riyadh","One car for the whole month"],["أقل سعر يومي","مثالي للقادمين الجدد إلى الرياض","سيارة واحدة طوال الشهر"]]];
+const TOPICS=[["Classy service","خدمة راقية",35],["Clean cars","سيارات نظيفة",32],["Polite staff","موظفون محترمون",25],["New cars","سيارات جديدة",18],["Friendly service","خدمة ودودة",17],["Respectful treatment","تعامل محترم",9],["Respectable company","شركة محترمة",6],["Staff behaviour","سلوك الموظفين",6]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+photo($('heroImg'),PH.night);
+(function net(){const pts=[];let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<26;i++)pts.push([rnd()*1200,rnd()*700]);
+  let d='',c='';pts.forEach((p,i)=>{pts.slice(i+1).forEach(q=>{const dx=p[0]-q[0],dy=p[1]-q[1];if(dx*dx+dy*dy<190*190)d+=`M${p[0].toFixed(0)} ${p[1].toFixed(0)}L${q[0].toFixed(0)} ${q[1].toFixed(0)}`});c+=`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${i%5?2.4:4.5}" fill="#d4a72c"/>`});
+  $('net').innerHTML=`<path d="${d}" stroke="#d4a72c" stroke-opacity=".35" stroke-width="1" fill="none"/>${c}`})();
+let L='ar';
+function render(){
+  const t=T[L],ar=L==='ar';
+  document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(typeof t[k]==='string')el.textContent=t[k]});
+  document.title=t.name;
+  $('lang').textContent=ar?'English':'العربية';
+  $('plansGrid').innerHTML=PLANS.map(p=>`<article class="plan${p[0]==='m'?' best':''}">${p[0]==='m'?`<span class="badge">${esc(t.best)}</span>`:''}<h3>${esc(ar?p[2]:p[1])}</h3><div class="price"><span class="ltr">${p[3].toLocaleString('en')}</span> <small>${esc(t.cur)} ${esc(t.per[p[0]])}</small></div><ul>${(ar?p[5]:p[4]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+  $('gal').innerHTML=GAL.map(g=>`<figure class="${g[1]}"><img loading="lazy" data-id="${g[0]}" alt="${esc(ar?g[3]:g[2])}"><figcaption>${esc(ar?g[3]:g[2])}<small>${esc(t.photo)}: <bdi>${esc(g[4])}</bdi>${t.sep}${esc(t.gm)}</small></figcaption></figure>`).join('');
+  document.querySelectorAll('#gal img').forEach(im=>photo(im,PH[im.dataset.id]));
+  const max=Math.max(...TOPICS.map(x=>x[2]));
+  $('bars').innerHTML=TOPICS.map((x,i)=>`<span class="lab">${esc(ar?x[1]:x[0])}</span><span class="track"><span class="fill${i?'':' top'}" style="width:${x[2]/max*100}%"></span></span><span class="n">${x[2]}</span>`).join('');
+  const ct=$('ct'),kc=ct.selectedIndex;ct.innerHTML=t.cars.map(x=>`<option>${esc(x)}</option>`).join('');if(kc>=0)ct.selectedIndex=kc;
+  const tm=$('tm'),kt=tm.selectedIndex,opts=[];
+  for(let m=9*60+30;m<=22*60+30;m+=30){const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0'),h12=h>12?h-12:h,pm=h>=12;opts.push(`<option value="${m}">${h12}:${mm} ${ar?(pm?'م':'ص'):(pm?'PM':'AM')}</option>`)}
+  tm.innerHTML=opts.join('');if(kt>=0)tm.selectedIndex=kt;
+}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const d1=$('d1'),d2=$('d2');d1.min=d2.min=today();d1.value=today();{const x=new Date();x.setDate(x.getDate()+1);d2.value=iso(x)}
+const isFri=v=>new Date(v+'T12:00').getDay()===5;
+$('lang').onclick=()=>{L=L==='en'?'ar':'en';render();link()};
+const send=$('send'),f=$('f');
+function link(){const t=T[L],nm=$('nm').value.trim(),note=$('nt').value.trim(),tm=$('tm');
+  const n=d1.value&&d2.value?Math.max(1,Math.round((new Date(d2.value)-new Date(d1.value))/864e5)):'';
+  const msg=`${t.msg}\n${t.msgCar}: ${$('ct').value}\n${t.msgFrom}: ${d1.value} ${t.msgAt} ${tm.options[tm.selectedIndex]?.text||''}\n${t.msgTo}: ${d2.value}${n?` (${n} ${t.days})`:''}\n${t.msgName}: ${nm}${note?`\n${t.msgNote}: ${note}`:''}`;
+  send.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+f.addEventListener('input',link);f.addEventListener('change',link);
+d1.addEventListener('change',()=>{d2.min=d1.value;if(d2.value<d1.value){d2.value=d1.value;link()}});
+f.onsubmit=e=>e.preventDefault();
+send.onclick=e=>{const t=T[L],err=$('err');link();
+  const stop=m=>{e.preventDefault();err.textContent=m};
+  if(!$('nm').value.trim())return stop(t.errName);
+  if(!d1.value||d1.value<today())return stop(t.errDate);
+  if(!d2.value||d2.value<d1.value)return stop(t.errRet);
+  const m=+$('tm').value;if(isFri(d1.value)&&(m<16*60||m>20*60+30))return stop(t.errFri);
+  err.textContent=''};
+render();link();
+}
+</script>
+</body>
+</html>

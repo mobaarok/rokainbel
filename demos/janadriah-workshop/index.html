@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -135,7 +135,7 @@ footer a{color:#fff}
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#ffc21a"/><g fill="none" stroke="#17181b" stroke-width="2.6" stroke-linecap="round"><path d="M13 10v20M27 10v20M13 20h14"/></g><circle cx="13" cy="10" r="2.8" fill="#e5322d"/><circle cx="27" cy="30" r="2.8" fill="#17181b"/></svg><span data-t="name">Janadriah's Workshop</span></a>
   <div class="links"><a href="#services" data-t="nSvc">Services</a><a href="#reviews" data-t="nRv">Reviews</a><a href="#garage" data-t="nGarage">The garage</a><a href="#book" data-t="nBook">Book &amp; visit</a></div>
-  <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
 </div></nav>
 
 <header class="hero band" id="top">
@@ -244,7 +244,7 @@ const $=id=>document.getElementById(id);
 const SIZES=['=w1200-k-no','=s1200','=w1000-k-no','=w1200-h900-k-no','=s800','=s600','=w400-h300-k-no'];
 function photo(img,id,i=0){img.onerror=()=>{if(i+1<SIZES.length)photo(img,id,i+1)};img.src=G+id+SIZES[i]}
 {const pre=new Image();pre.onload=()=>{$('heroBg').style.backgroundImage=`url("${pre.src}")`};photo(pre,PH.hero)}
-let L='en';
+let L='ar';
 function render(){
   const t=T[L],ar=L==='ar';
   document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
