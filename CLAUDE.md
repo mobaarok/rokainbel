@@ -19,8 +19,8 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 - The lead list is `private/riyadh-leads-no-website.csv`. It lists businesses and their phone numbers. It is committed, so it is public on GitHub and on rokainbel.tech.
 - Columns: Priority (A best, B, C; W = only a social or booking link), Category, Business Name, Phone, Area, Google Rating, Reviews, Web Presence, Google Maps link, Status (empty until contacted; "Done: ..." once messaged).
 - How to check a business: open its Google Maps place page (`https://www.google.com/maps/place/?q=place_id:<ID>&hl=en`). The website link is the element `a[data-item-id="authority"]`. Search result cards don't show it, so each listing has to be opened.
-- Categories that usually have no website: photo studios, AC technicians, small restaurants, small car rental offices, upholstery shops.
-- **Skip tailors, barbershops and laundries.** Don't add them to the lead list and don't build demos for them. They were removed from the list on 2026-12-10.
+- Categories that usually have no website: AC technicians, small restaurants, small car rental offices, upholstery shops.
+- **Skip tailors, barbershops, laundries and photo studios.** Don't add them to the lead list and don't build demos for them. Tailors, barbershops and laundries were removed from the list on 2026-12-10, photo studios on 2026-12-12.
 - Categories that usually do: dental clinics, ladies' salons, cleaning companies, bakeries. Pitch these a redesign, not a first website.
 
 ## Rules for every demo
@@ -45,10 +45,11 @@ Owner: Mobarok Hossain (مبارك حسين). Public contact on the site: WhatsA
 |---|---|---|
 | Muskan Beauty Salon, Al Wizarat (ladies' salon, 053 986 8999) | `demos/muskan-beauty-salon/` | Live at https://rokainbel.tech/demos/muskan-beauty-salon/ and as a private artifact at https://claude.ai/artifact/8ZNgRc5vnAHDrCxRR3BB2R; messaged on WhatsApp, they do not need a website (2026-12-10) |
 | Noble Smile Dental Clinic, Al Wurud (dental clinic, 011 249 4703 / 050 665 2425) | `demos/noble-smile-dental-clinic/` | Built 2026-12-10, not yet shown to the owner. Pitch in `private/pitches/noble-smile-dental-clinic.md`. **If they decline, delete the demo** (folder, README row, homepage card) as the pitch file describes. Uses real photos hotlinked from the Google Maps listing (credited on the page). Instagram @noblesmile.0 lists WhatsApp as 050 655 2425, which differs from Google and the clinic sign (050 665 2425); the demo uses 050 665 2425. No artifact copy yet |
+| Dr. Abdullah Sham Dental Clinic, Al Olaya (consultant dentist, 055 448 3895) | `demos/dr-abdullah-sham-dental-clinic/` | Built 2026-12-12, not yet shown to the owner. No pitch yet. **If they decline, delete the demo** (folder, README row, homepage card and its `eTitle`/`eDesc`/`e3`/`e4` strings). Google lists the clinic as open 24 hours every day; the page says "as listed on Google Maps", so confirm with the doctor. Uses his own watermarked case photos from the Google Maps listing. A possible Instagram, @abdullahsham2026, is unconfirmed and not linked |
 
 ## Next leads to build (priority A, no website)
 
-Janadriah's Workshop (car gears), Sahm Al Sura photo studio, Golden Network car rental, Studio Aziz, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
+Janadriah's Workshop (car gears), Golden Network car rental, Mashwi Singary restaurant, Kingdom Corner upholstery. Details are in the lead CSV.
 
 ## Pitches and pricing (in `private/`, but public)
 
