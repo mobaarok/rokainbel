@@ -3,7 +3,7 @@
 - Business: Janadriah's Workshop (ورشة بصمة الجنادرية لصيانة السيارات وتوضيب القير والميكانيكا), automatic gearbox and mechanical repairs, Al Sina'iyah, Riyadh
 - WhatsApp: 056 616 6944 (from Google Maps). The shop sign shows a second number, cut off in the photo.
 - Live demo: https://rokainbel.tech/demos/janadriah-workshop/
-- Status: not sent yet
+- Status: first message sent on WhatsApp 2026-12-16; waiting for a reply.
 
 **If they say they don't want it, delete the demo:** remove `demos/janadriah-workshop/`, its row in `README.md`, its case card, the `.shot.j` style and the `jTitle`/`jDesc`/`j3`/`j4` strings in `index.html`, and its row in the `CLAUDE.md` demos table. Then mark the lead "Done: ..." in the CSV and set the status here.
 

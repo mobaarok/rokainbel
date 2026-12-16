@@ -5,7 +5,7 @@
 - Bookings line: 011 249 4703
 - Instagram: @noblesmile.0
 - Live demo: https://rokainbel.tech/demos/noble-smile-dental-clinic/
-- Status: not sent yet
+- Status: first message sent on WhatsApp 2026-12-16; waiting for a reply.
 
 **If they say they don't want it, delete the demo:** remove `demos/noble-smile-dental-clinic/`, its row in `README.md`, its case card and `dTitle`/`dDesc`/`d3`/`d4` strings in `index.html`, and its row in the `CLAUDE.md` demos table. Then mark the lead "Done: ..." in the CSV and set the status here.
 

@@ -3,7 +3,7 @@
 - Business: Dr. Abdullah Sham Dental Clinic (عيادة أسنان د. عبدالله شام), consultant dentist, Al Olaya, Riyadh
 - WhatsApp: 055 448 3895 (from Google Maps)
 - Live demo: https://rokainbel.tech/demos/dr-abdullah-sham-dental-clinic/
-- Status: not sent yet
+- Status: first message sent on WhatsApp 2026-12-16; waiting for a reply.
 
 **If they say they don't want it, delete the demo:** remove `demos/dr-abdullah-sham-dental-clinic/`, its row in `README.md`, its case card, the `.shot.p` style and the `eTitle`/`eDesc`/`e3`/`e4` strings in `index.html`, and its row in the `CLAUDE.md` demos table. Then mark the lead "Done: ..." in the CSV and set the status here.
 
